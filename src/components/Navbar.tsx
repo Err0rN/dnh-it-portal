@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Menu, X, Cpu, Phone, Mail, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { navigate, usePathname } from '../utils/router';
 
 const NAV_LINKS = [
   { label: 'Services', path: '/services' },
-  { label: 'AMC Plans', path: '/services/amc' },
+  { label: 'AMC', path: '/services/amc' },
   { label: 'Case Studies', path: '/case-studies' },
   { label: 'About', path: '/about' },
   { label: 'Team', path: '/team' },
@@ -22,49 +22,36 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
-      <div className="bg-[#0B1F33] text-white text-xs py-2 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-4">
-            <a
-              href="tel:+919825000000"
-              className="inline-flex items-center gap-1.5 hover:text-[#00C2FF] transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#00C2FF]" />
-              <span>+91 98250 00000 (2-Hr Plant SLA)</span>
+    <header className="sticky top-0 z-50 bg-[#F4F1EA] border-b border-[#111111]">
+      <div className="border-b border-[#D8D3C7] py-1.5 px-6 text-[11px] font-mono-label text-[#5A554F]">
+        <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-6">
+            <a href="tel:+919825000000" className="hover:text-[#111111]">
+              TEL: +91 98250 00000 (2-HR SLA)
             </a>
-            <a
-              href="mailto:support@silvassatech.in"
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#00C2FF] transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#00C2FF]" />
-              <span>support@silvassatech.in</span>
+            <a href="mailto:support@silvassatech.in" className="hidden sm:inline hover:text-[#111111]">
+              support@silvassatech.in
             </a>
           </div>
-          <span className="text-slate-300 hidden md:inline">
-            Amli Industrial Area, Silvassa, Dadra &amp; Nagar Haveli
+          <span className="hidden md:inline">
+            AMLI INDUSTRIAL AREA · SILVASSA · DNH 396230
           </span>
         </div>
       </div>
 
       <nav
         aria-label="Primary"
-        className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+        className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between"
       >
         <a
           href="/"
           onClick={(e) => handleLink(e, '/')}
-          className="flex items-center gap-2.5"
+          className="font-heading font-bold text-[18px] uppercase tracking-tight text-[#111111]"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#0B1F33] flex items-center justify-center">
-            <Cpu className="w-5 h-5 text-[#00C2FF]" />
-          </div>
-          <span className="font-heading font-bold text-lg text-[#0B1F33] tracking-tight">
-            SilvassaTech Systems
-          </span>
+          SILVASSATECH
         </a>
 
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((link) => {
             const active =
               pathname === link.path ||
@@ -74,10 +61,10 @@ export const Navbar: React.FC = () => {
                 key={link.path}
                 href={link.path}
                 onClick={(e) => handleLink(e, link.path)}
-                className={`text-sm font-medium transition-colors ${
+                className={`font-mono-label text-[12px] bp-nav-link ${
                   active
-                    ? 'text-[#0B1F33] font-semibold underline decoration-[#00C2FF] decoration-2 underline-offset-4'
-                    : 'text-[#4A6572] hover:text-[#0B1F33]'
+                    ? 'text-[#111111] underline decoration-[#FF5A1F] decoration-2 underline-offset-[6px]'
+                    : 'text-[#111111]'
                 }`}
               >
                 {link.label}
@@ -90,10 +77,9 @@ export const Navbar: React.FC = () => {
           <a
             href="/contact"
             onClick={(e) => handleLink(e, '/contact')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#00C2FF] text-[#0B1F33] hover:bg-[#33CEFF] transition-colors"
+            className="bp-btn-primary !py-2.5 !px-5 !text-[12px]"
           >
-            Book a Free Plant Audit
-            <ArrowRight className="w-4 h-4" />
+            BOOK AUDIT
           </a>
         </div>
 
@@ -101,20 +87,20 @@ export const Navbar: React.FC = () => {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
-          className="lg:hidden p-2 rounded-lg text-[#0B1F33] hover:bg-slate-100"
+          className="lg:hidden p-2 border border-[#111111] text-[#111111]"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 flex flex-col gap-2">
+        <div className="lg:hidden border-t border-[#111111] bg-[#F4F1EA] px-6 py-4 flex flex-col gap-3">
           {NAV_LINKS.map((link) => (
             <a
               key={link.path}
               href={link.path}
               onClick={(e) => handleLink(e, link.path)}
-              className="px-3 py-2 rounded-lg text-sm font-medium text-[#4A6572] hover:text-[#0B1F33] hover:bg-slate-50"
+              className="font-mono-label text-[12px] py-1.5 text-[#111111]"
             >
               {link.label}
             </a>
@@ -122,10 +108,9 @@ export const Navbar: React.FC = () => {
           <a
             href="/contact"
             onClick={(e) => handleLink(e, '/contact')}
-            className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#00C2FF] text-[#0B1F33]"
+            className="bp-btn-primary text-center mt-2"
           >
-            Book a Free Plant Audit
-            <ArrowRight className="w-4 h-4" />
+            BOOK AUDIT
           </a>
         </div>
       )}

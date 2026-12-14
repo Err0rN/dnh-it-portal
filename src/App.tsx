@@ -148,7 +148,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0B1F33] flex flex-col">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#111111] flex flex-col">
       <Navbar />
       <main className="flex-1">
         <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
