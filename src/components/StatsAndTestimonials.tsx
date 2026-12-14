@@ -61,15 +61,15 @@ export const StatsAndTestimonials: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45, delay: idx * 0.08 }}
-            className="glass-surface rounded-2xl p-7 border border-white/10 text-center md:text-left"
+            className="glass-surface rounded-2xl p-7 text-center md:text-left"
           >
-            <div className="font-heading font-extrabold text-4xl sm:text-5xl bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+            <div className="font-heading font-extrabold text-4xl sm:text-5xl bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 bg-clip-text text-transparent">
               <AnimatedCounter value={stat.value} suffix={stat.suffix} />
             </div>
-            <div className="mt-2 font-heading font-bold text-lg text-[#F5F5FF]">
+            <div className="mt-2 font-heading font-bold text-lg text-[#0F172A]">
               {stat.label}
             </div>
-            <p className="mt-1 text-sm text-[#A1A1C0]">{stat.detail}</p>
+            <p className="mt-1 text-sm text-[#475569]">{stat.detail}</p>
           </motion.div>
         ))}
       </div>
@@ -77,10 +77,10 @@ export const StatsAndTestimonials: React.FC = () => {
       {/* Testimonials Header + Controls */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-purple-300">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">
             Client Trust
           </span>
-          <h2 className="section-title font-heading font-extrabold text-[#F5F5FF] mt-2">
+          <h2 className="section-title font-heading font-extrabold text-[#0F172A] mt-2">
             Trusted by DNH Industrial Leaders
           </h2>
         </div>
@@ -91,7 +91,7 @@ export const StatsAndTestimonials: React.FC = () => {
             onClick={prev}
             disabled={activeIndex === 0}
             aria-label="Previous testimonial"
-            className="p-2.5 rounded-xl glass-surface text-[#F5F5FF] disabled:opacity-35 hover:border-cyan-400/40 transition-colors"
+            className="p-2.5 rounded-xl glass-surface text-[#0F172A] disabled:opacity-35 hover:border-blue-500/40 transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -100,7 +100,7 @@ export const StatsAndTestimonials: React.FC = () => {
             onClick={next}
             disabled={activeIndex === maxIndex}
             aria-label="Next testimonial"
-            className="p-2.5 rounded-xl glass-surface text-[#F5F5FF] disabled:opacity-35 hover:border-cyan-400/40 transition-colors"
+            className="p-2.5 rounded-xl glass-surface text-[#0F172A] disabled:opacity-35 hover:border-blue-500/40 transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -120,23 +120,23 @@ export const StatsAndTestimonials: React.FC = () => {
           {TESTIMONIALS.map((item) => (
             <div
               key={item.id}
-              className="min-w-[300px] sm:min-w-[360px] max-w-[380px] glass-surface rounded-2xl p-6 border border-white/10 flex flex-col justify-between shrink-0"
+              className="min-w-[300px] sm:min-w-[360px] max-w-[380px] glass-surface rounded-2xl p-6 flex flex-col justify-between shrink-0"
             >
               <div>
-                <Quote className="w-7 h-7 text-cyan-400/70 mb-4" />
-                <p className="text-sm sm:text-base text-[#F5F5FF]/90 leading-relaxed">
+                <Quote className="w-7 h-7 text-blue-500/60 mb-4" />
+                <p className="text-sm sm:text-base text-[#0F172A]/90 leading-relaxed">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10">
-                <div className="font-heading font-bold text-sm text-[#F5F5FF]">
+              <div className="mt-6 pt-4 border-t border-slate-200">
+                <div className="font-heading font-bold text-sm text-[#0F172A]">
                   {item.author}
                 </div>
-                <div className="text-xs text-[#A1A1C0]">
+                <div className="text-xs text-[#475569]">
                   {item.role}, {item.company}
                 </div>
-                <div className="text-[11px] text-cyan-300/80 mt-0.5">
+                <div className="text-[11px] text-blue-600 font-medium mt-0.5">
                   {item.location}
                 </div>
               </div>

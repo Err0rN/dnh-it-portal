@@ -34,12 +34,12 @@ export const ProcessSection: React.FC = () => {
       className="relative py-24 px-4 sm:px-6 max-w-7xl mx-auto"
     >
       <div className="text-center max-w-3xl mx-auto mb-14">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
           How We Work
         </span>
-        <h2 className="section-title font-heading font-extrabold text-[#F5F5FF] mt-3">
+        <h2 className="section-title font-heading font-extrabold text-[#0F172A] mt-3">
           From Plant Audit to{' '}
-          <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
             Zero-Downtime Operations
           </span>
         </h2>
@@ -49,28 +49,28 @@ export const ProcessSection: React.FC = () => {
         {PROCESS_STEPS.map((item) => (
           <div
             key={item.step}
-            className="process-card glass-surface rounded-2xl p-6 border border-white/10 flex flex-col justify-between"
+            className="process-card glass-surface rounded-2xl p-6 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
-                <span className="font-heading font-extrabold text-3xl bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                <span className="font-heading font-extrabold text-3xl bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
                   {item.step}
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.05] text-cyan-300 border border-white/10">
+                <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                   {item.metric}
                 </span>
               </div>
 
-              <h3 className="font-heading font-bold text-xl text-[#F5F5FF] mb-2">
+              <h3 className="font-heading font-bold text-xl text-[#0F172A] mb-2">
                 {item.title}
               </h3>
-              <p className="text-sm text-[#A1A1C0] leading-relaxed">
+              <p className="text-sm text-[#475569] leading-relaxed">
                 {item.description}
               </p>
             </div>
 
-            <div className="mt-6 h-1 w-full rounded-full bg-white/5 overflow-hidden">
-              <div className="h-full w-2/3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full" />
+            <div className="mt-6 h-1 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div className="h-full w-2/3 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full" />
             </div>
           </div>
         ))}

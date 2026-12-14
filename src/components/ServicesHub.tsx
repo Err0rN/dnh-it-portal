@@ -94,24 +94,24 @@ const ServiceTiltCard: React.FC<TiltCardProps> = ({ service, index, onSelect }) 
         transformPerspective: 900,
       }}
       whileHover={{ y: -6 }}
-      className="group relative rounded-2xl p-[1px] bg-gradient-to-br from-white/10 via-white/5 to-transparent hover:from-cyan-400/60 hover:via-blue-500/40 hover:to-purple-500/60 transition-colors duration-300"
+      className="group relative rounded-2xl p-[1px] bg-gradient-to-br from-slate-900/10 via-slate-900/5 to-transparent hover:from-blue-500/60 hover:via-cyan-400/50 hover:to-indigo-500/60 transition-colors duration-300"
     >
       <div className="relative h-full glass-surface rounded-2xl p-6 overflow-hidden flex flex-col justify-between">
         {/* Subtle shine sweep */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-[260%] transition-all duration-700"
+          className="pointer-events-none absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/60 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-[260%] transition-all duration-700"
         />
 
         <div>
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/20 to-purple-500/20 border border-white/10 flex items-center justify-center mb-5 text-cyan-300 group-hover:scale-110 transition-transform duration-300">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500/15 to-indigo-500/15 border border-blue-500/20 flex items-center justify-center mb-5 text-blue-600 group-hover:scale-110 transition-transform duration-300">
             <Icon className="w-5 h-5" />
           </div>
 
-          <h3 className="font-heading font-bold text-lg text-[#F5F5FF] mb-2">
+          <h3 className="font-heading font-bold text-lg text-[#0F172A] mb-2">
             {service.title}
           </h3>
-          <p className="text-sm text-[#A1A1C0] leading-relaxed">
+          <p className="text-sm text-[#475569] leading-relaxed">
             {service.description}
           </p>
         </div>
@@ -119,7 +119,7 @@ const ServiceTiltCard: React.FC<TiltCardProps> = ({ service, index, onSelect }) 
         <button
           type="button"
           onClick={() => onSelect(service)}
-          className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors w-fit"
+          className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors w-fit"
         >
           View Details
           <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -141,16 +141,16 @@ export const ServicesHub: React.FC = () => {
   return (
     <section id="services" className="relative py-24 px-4 sm:px-6 max-w-7xl mx-auto">
       <div className="text-center max-w-3xl mx-auto mb-12">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
           Services Hub
         </span>
-        <h2 className="section-title font-heading font-extrabold text-[#F5F5FF] mt-3">
+        <h2 className="section-title font-heading font-extrabold text-[#0F172A] mt-3">
           End-to-End IT Built for{' '}
-          <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
             Industrial Reliability
           </span>
         </h2>
-        <p className="mt-4 text-sm sm:text-base text-[#A1A1C0]">
+        <p className="mt-4 text-sm sm:text-base text-[#475569]">
           Every workstation, server rack, camera feed, and custom application managed
           under one accountable DNH partner.
         </p>
@@ -163,8 +163,8 @@ export const ServicesHub: React.FC = () => {
           onClick={() => setActiveCategory('all')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
             activeCategory === 'all'
-              ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-[#0A0A1A] shadow-[0_0_20px_rgba(34,211,238,0.28)]'
-              : 'glass-surface text-[#A1A1C0] hover:text-[#F5F5FF]'
+              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(37,99,235,0.28)]'
+              : 'glass-surface text-[#475569] hover:text-[#0F172A]'
           }`}
         >
           All Services
@@ -176,8 +176,8 @@ export const ServicesHub: React.FC = () => {
             onClick={() => setActiveCategory(cat.id)}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
               activeCategory === cat.id
-                ? 'bg-gradient-to-r from-cyan-400 to-purple-500 text-[#0A0A1A] shadow-[0_0_20px_rgba(168,85,247,0.28)]'
-                : 'glass-surface text-[#A1A1C0] hover:text-[#F5F5FF]'
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(79,70,229,0.28)]'
+                : 'glass-surface text-[#475569] hover:text-[#0F172A]'
             }`}
           >
             {cat.label}
@@ -194,10 +194,10 @@ export const ServicesHub: React.FC = () => {
               <div className="flex items-center gap-3 mb-6">
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
-                    category.accent === 'cyan' ? 'bg-cyan-400' : 'bg-purple-400'
+                    category.accent === 'cyan' ? 'bg-blue-600' : 'bg-indigo-600'
                   }`}
                 />
-                <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#F5F5FF]">
+                <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#0F172A]">
                   {category.label}
                 </h3>
               </div>
@@ -230,26 +230,26 @@ export const ServicesHub: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-surface rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-cyan-400/25"
+            className="glass-surface rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-blue-500/20 bg-white/95"
           >
-            <h4 className="font-heading font-bold text-2xl text-[#F5F5FF]">
+            <h4 className="font-heading font-bold text-2xl text-[#0F172A]">
               {selectedService.title}
             </h4>
-            <p className="mt-3 text-sm sm:text-base text-[#A1A1C0] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
               {selectedService.details}
             </p>
             <div className="mt-6 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedService(null)}
-                className="px-4 py-2 rounded-xl text-sm font-medium text-[#A1A1C0] hover:text-[#F5F5FF] transition-colors"
+                className="px-4 py-2 rounded-xl text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
               >
                 Close
               </button>
               <a
                 href="#amc"
                 onClick={() => setSelectedService(null)}
-                className="px-5 py-2 rounded-xl text-sm font-semibold text-[#0A0A1A] bg-gradient-to-r from-cyan-400 to-blue-500"
+                className="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600"
               >
                 Request Quote
               </a>

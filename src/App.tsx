@@ -30,7 +30,7 @@ const SectionFallback: React.FC = () => (
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#0A0A1A] text-[#F5F5FF]">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
       <Navbar />
       <main>
         <Hero />

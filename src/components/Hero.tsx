@@ -41,19 +41,15 @@ const FRAGMENT_SHADER = `
     float b2 = blob(warp, c2, 0.9);
     float b3 = blob(p, c3, 0.75);
 
-    vec3 base = vec3(0.039, 0.039, 0.102); // #0A0A1A
-    vec3 cyan = vec3(0.02, 0.72, 0.92);
-    vec3 purple = vec3(0.58, 0.25, 0.95);
-    vec3 pink = vec3(0.92, 0.24, 0.58);
+    vec3 base = vec3(0.973, 0.980, 0.988); // #F8FAFC
+    vec3 sky = vec3(0.76, 0.91, 0.99);
+    vec3 indigo = vec3(0.82, 0.85, 0.99);
+    vec3 violet = vec3(0.92, 0.85, 0.99);
 
     vec3 col = base;
-    col += cyan * b1 * 0.34;
-    col += purple * b2 * 0.32;
-    col += pink * b3 * 0.20;
-
-    // Vignette
-    float vig = smoothstep(1.25, 0.2, length(p));
-    col *= mix(0.65, 1.0, vig);
+    col = mix(col, sky, b1 * 0.55);
+    col = mix(col, indigo, b2 * 0.50);
+    col = mix(col, violet, b3 * 0.40);
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -194,7 +190,7 @@ export const Hero: React.FC = () => {
       {/* Subtle grid overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] pointer-events-none"
+        className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.035)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] pointer-events-none"
       />
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
@@ -202,7 +198,7 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface text-xs sm:text-sm font-medium text-cyan-300 mb-6"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface text-xs sm:text-sm font-semibold text-blue-700 mb-6"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>Serving Industrial Plants Across Dadra &amp; Nagar Haveli</span>
@@ -212,10 +208,10 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.08 }}
-          className="hero-title font-heading font-extrabold text-[#F5F5FF]"
+          className="hero-title font-heading font-extrabold text-[#0F172A]"
         >
           Complete IT Infrastructure,{' '}
-          <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 bg-clip-text text-transparent">
             One Partner
           </span>
         </motion.h1>
@@ -224,7 +220,7 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.16 }}
-          className="mt-6 text-base sm:text-lg text-[#A1A1C0] max-w-3xl mx-auto leading-relaxed"
+          className="mt-6 text-base sm:text-lg text-[#475569] max-w-3xl mx-auto leading-relaxed"
         >
           From enterprise hardware, industrial networking, and CCTV surveillance to
           custom software development, data backup, and 2-hour SLA Annual Maintenance
@@ -239,7 +235,7 @@ export const Hero: React.FC = () => {
         >
           <a
             href="#services"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-[#0A0A1A] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 hover:brightness-110 transition-all duration-200 shadow-[0_0_32px_rgba(34,211,238,0.35)]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 hover:brightness-105 transition-all duration-200 shadow-[0_10px_28px_rgba(37,99,235,0.28)]"
           >
             Explore Services
             <ArrowRight className="w-4 h-4" />
@@ -247,9 +243,9 @@ export const Hero: React.FC = () => {
 
           <a
             href="#amc"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-[#F5F5FF] glass-surface hover:border-cyan-400/40 transition-all duration-200"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-[#0F172A] glass-surface hover:border-blue-500/40 transition-all duration-200"
           >
-            <ShieldCheck className="w-4 h-4 text-cyan-300" />
+            <ShieldCheck className="w-4 h-4 text-blue-600" />
             Compare AMC Plans
           </a>
         </motion.div>
@@ -264,7 +260,7 @@ export const Hero: React.FC = () => {
           {TRUST_BADGES.map((badge) => (
             <span
               key={badge}
-              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1C0] border border-white/10 bg-white/[0.03]"
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#475569] border border-slate-900/10 bg-white/70"
             >
               {badge}
             </span>
