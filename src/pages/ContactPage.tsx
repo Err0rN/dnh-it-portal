@@ -1,12 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Phone,
-  Mail,
-  MessageSquare,
-  Clock,
-  CheckCircle2,
-  ArrowRight,
-} from 'lucide-react';
 import { setPageMeta } from '../utils/router';
 
 export const ContactPage: React.FC = () => {
@@ -35,15 +27,15 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-white py-16 px-4 sm:px-6 max-w-7xl mx-auto">
-      <div className="max-w-3xl mb-12">
-        <span className="text-xs font-semibold uppercase tracking-widest text-[#4A6572]">
-          Contact &amp; Audit Booking
+    <div className="bg-[#F4F1EA] py-16 px-6 max-w-[1280px] mx-auto">
+      <div className="mb-12">
+        <span className="font-mono-label text-[#FF5A1F]">
+          REF: AUDIT-BOOKING
         </span>
-        <h1 className="font-heading font-bold text-4xl sm:text-5xl text-[#0B1F33] mt-2">
-          Book a Free On-Site Plant Audit
+        <h1 className="bp-h1 bp-reveal text-[#111111] mt-2">
+          BOOK A FREE PLANT AUDIT
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-[#4A6572]">
+        <p className="mt-4 text-[17px] text-[#5A554F] max-w-[68ch]">
           Our senior engineer will inspect your plant&apos;s IT, networking, and
           CCTV and deliver a fixed-cost proposal within 48 hours.
         </p>
@@ -53,27 +45,24 @@ export const ContactPage: React.FC = () => {
         <div className="lg:col-span-5 space-y-4">
           <a
             href="tel:+919825000000"
-            className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-[#F8FAFC]"
+            className="block p-5 border border-[#111111] bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] transition-colors"
           >
-            <Phone className="w-5 h-5 text-[#0B1F33]" />
-            <div>
-              <div className="font-heading font-bold text-sm text-[#0B1F33]">
-                +91 98250 00000
-              </div>
-              <div className="text-xs text-[#4A6572]">2-Hour Plant SLA Desk</div>
+            <div className="font-mono-label text-[#FF5A1F]">DIRECT PHONE</div>
+            <div className="font-heading font-bold text-lg mt-1">
+              +91 98250 00000
+            </div>
+            <div className="font-mono-label mt-1 opacity-80">
+              2-HOUR PLANT SLA DESK
             </div>
           </a>
 
           <a
             href="mailto:support@silvassatech.in"
-            className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-[#F8FAFC]"
+            className="block p-5 border border-[#111111] bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] transition-colors"
           >
-            <Mail className="w-5 h-5 text-[#0B1F33]" />
-            <div>
-              <div className="font-heading font-bold text-sm text-[#0B1F33]">
-                support@silvassatech.in
-              </div>
-              <div className="text-xs text-[#4A6572]">Quotes &amp; RFQs</div>
+            <div className="font-mono-label text-[#FF5A1F]">EMAIL</div>
+            <div className="font-heading font-bold text-lg mt-1">
+              support@silvassatech.in
             </div>
           </a>
 
@@ -81,52 +70,39 @@ export const ContactPage: React.FC = () => {
             href="https://wa.me/919825000000"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-[#F8FAFC]"
+            className="block p-5 border border-[#111111] bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] transition-colors"
           >
-            <MessageSquare className="w-5 h-5 text-[#0B1F33]" />
-            <div>
-              <div className="font-heading font-bold text-sm text-[#0B1F33]">
-                WhatsApp Support Desk
-              </div>
-              <div className="text-xs text-[#4A6572]">Fastest response</div>
+            <div className="font-mono-label text-[#FF5A1F]">WHATSAPP DESK</div>
+            <div className="font-heading font-bold text-lg mt-1">
+              MESSAGE ON WHATSAPP &rarr;
             </div>
           </a>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-[#0B1F33] text-white">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#00C2FF] mb-1">
-              <Clock className="w-4 h-4" />
-              <span>Office Hours &amp; Response Commitment</span>
+          <div className="p-5 bg-[#111111] text-[#F4F1EA] border border-[#111111]">
+            <div className="font-mono-label text-[#FF5A1F] mb-1">
+              RESPONSE COMMITMENT
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Mon–Sat: 9:00 AM – 7:30 PM (24x7 Priority SLA for Comprehensive AMC
-              plants). All web inquiries answered within 2 business hours.
+            <p className="text-xs text-[#D8D3C7] leading-relaxed">
+              MON–SAT: 9:00 AM – 7:30 PM (24×7 PRIORITY SLA FOR COMPREHENSIVE AMC
+              PLANTS). ALL INQUIRIES ANSWERED WITHIN 2 BUSINESS HOURS.
             </p>
-          </div>
-
-          <div className="rounded-xl overflow-hidden border border-slate-200 h-56">
-            <iframe
-              title="SilvassaTech Systems Amli Silvassa Location"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=72.98%2C20.25%2C73.03%2C20.29&layer=mapnik"
-              className="w-full h-full border-0"
-              loading="lazy"
-            />
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 sm:p-8">
+        <div className="lg:col-span-7 border border-[#111111] bg-[#F4F1EA] p-6 sm:p-8">
           {submitted ? (
             <div className="py-12 text-center">
-              <CheckCircle2 className="w-12 h-12 text-[#00D68F] mx-auto mb-3" />
-              <h2 className="font-heading font-bold text-2xl text-[#0B1F33]">
-                Audit Request Confirmed
-              </h2>
-              <p className="mt-2 text-sm text-[#4A6572]">
+              <div className="font-mono-label text-[#FF5A1F] mb-2">
+                ✓ CONFIRMED
+              </div>
+              <h2 className="bp-h2 text-[#111111]">AUDIT REQUEST RECEIVED</h2>
+              <p className="mt-3 text-[16px] text-[#5A554F]">
                 Thank you, {name}. Our DNH engineering desk will reach out to{' '}
                 {company} within 2 business hours.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <input
                 type="text"
                 name="website"
@@ -138,8 +114,8 @@ export const ContactPage: React.FC = () => {
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="c-name" className="block text-sm font-semibold text-[#0B1F33] mb-1">
-                    Your Name *
+                  <label htmlFor="c-name" className="block font-mono-label text-[#111111] mb-1.5">
+                    YOUR NAME *
                   </label>
                   <input
                     id="c-name"
@@ -147,12 +123,12 @@ export const ContactPage: React.FC = () => {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm"
+                    className="w-full px-4 py-3.5 border border-[#111111] bg-[#F4F1EA] text-[16px]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="c-company" className="block text-sm font-semibold text-[#0B1F33] mb-1">
-                    Plant / Company Name *
+                  <label htmlFor="c-company" className="block font-mono-label text-[#111111] mb-1.5">
+                    PLANT / COMPANY NAME *
                   </label>
                   <input
                     id="c-company"
@@ -160,15 +136,15 @@ export const ContactPage: React.FC = () => {
                     required
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm"
+                    className="w-full px-4 py-3.5 border border-[#111111] bg-[#F4F1EA] text-[16px]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="c-phone" className="block text-sm font-semibold text-[#0B1F33] mb-1">
-                    Phone / WhatsApp *
+                  <label htmlFor="c-phone" className="block font-mono-label text-[#111111] mb-1.5">
+                    PHONE / WHATSAPP *
                   </label>
                   <input
                     id="c-phone"
@@ -176,33 +152,33 @@ export const ContactPage: React.FC = () => {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm"
+                    className="w-full px-4 py-3.5 border border-[#111111] bg-[#F4F1EA] text-[16px]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="c-email" className="block text-sm font-semibold text-[#0B1F33] mb-1">
-                    Work Email
+                  <label htmlFor="c-email" className="block font-mono-label text-[#111111] mb-1.5">
+                    WORK EMAIL
                   </label>
                   <input
                     id="c-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm"
+                    className="w-full px-4 py-3.5 border border-[#111111] bg-[#F4F1EA] text-[16px]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="c-loc" className="block text-sm font-semibold text-[#0B1F33] mb-1">
-                    Plant Location
+                  <label htmlFor="c-loc" className="block font-mono-label text-[#111111] mb-1.5">
+                    PLANT LOCATION
                   </label>
                   <select
                     id="c-loc"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm"
+                    className="w-full px-4 py-3.5 border border-[#111111] bg-[#F4F1EA] text-[16px]"
                   >
                     <option>Silvassa / Amli</option>
                     <option>Masat</option>
@@ -212,14 +188,14 @@ export const ContactPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="c-srv" className="block text-sm font-semibold text-[#0B1F33] mb-1">
-                    Service Interest
+                  <label htmlFor="c-srv" className="block font-mono-label text-[#111111] mb-1.5">
+                    SERVICE INTEREST
                   </label>
                   <select
                     id="c-srv"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm"
+                    className="w-full px-4 py-3.5 border border-[#111111] bg-[#F4F1EA] text-[16px]"
                   >
                     <option>Annual Maintenance Contract (AMC)</option>
                     <option>IT Infrastructure &amp; Hardware</option>
@@ -231,24 +207,20 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="c-msg" className="block text-sm font-semibold text-[#0B1F33] mb-1">
-                  Primary IT Challenge
+                <label htmlFor="c-msg" className="block font-mono-label text-[#111111] mb-1.5">
+                  PRIMARY IT CHALLENGE
                 </label>
                 <textarea
                   id="c-msg"
                   rows={4}
                   value={challenge}
                   onChange={(e) => setChallenge(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm"
+                  className="w-full px-4 py-3.5 border border-[#111111] bg-[#F4F1EA] text-[16px]"
                 />
               </div>
 
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-base bg-[#00C2FF] text-[#0B1F33] hover:bg-[#33CEFF]"
-              >
-                Book a Free Plant Audit
-                <ArrowRight className="w-4 h-4" />
+              <button type="submit" className="bp-btn-primary w-full">
+                BOOK A FREE PLANT AUDIT
               </button>
             </form>
           )}

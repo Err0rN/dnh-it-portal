@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, CheckCircle2, Factory } from 'lucide-react';
+import { Factory } from 'lucide-react';
 import { navigate, setPageMeta } from '../utils/router';
 import { STATS } from '../data/content';
 
@@ -21,42 +21,49 @@ export const AboutPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-white">
-      <section className="bg-[#F8FAFC] border-b border-slate-200 py-16 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#4A6572]">
-            About SilvassaTech Systems
+    <div className="bg-[#F4F1EA]">
+      <section className="border-b border-[#111111] py-16 px-6">
+        <div className="max-w-[1280px] mx-auto crop-marks p-6 sm:p-12">
+          <span className="font-mono-label text-[#FF5A1F]">
+            REF: COMPANY-PROFILE · EST. 2013
           </span>
-          <h1 className="font-heading font-bold text-4xl sm:text-5xl text-[#0B1F33] mt-2">
-            Built in Silvassa for 24/7 Industrial Reliability
+          <h1 className="bp-h1 bp-reveal text-[#111111] mt-3">
+            BUILT IN SILVASSA FOR 24/7 INDUSTRIAL RELIABILITY
           </h1>
-          <p className="mt-4 text-lg text-[#4A6572] leading-relaxed">
-            Founded 12+ years ago in Amli Industrial Area, SilvassaTech Systems was
-            created to solve one critical gap: manufacturing plants in Dadra &amp;
-            Nagar Haveli needed an accountable, locally stationed IT partner who
-            understands shift-critical uptime—not slow outstation vendors.
+          <p className="mt-5 text-[17px] text-[#5A554F] max-w-[68ch] leading-[1.65]">
+            Founded 12+ years ago in Amli Industrial Area, SilvassaTech Systems
+            was created to solve one critical gap: manufacturing plants in Dadra
+            &amp; Nagar Haveli needed an accountable, locally stationed IT partner
+            who understands shift-critical uptime—not slow outstation vendors.
           </p>
         </div>
       </section>
 
-      <section className="py-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="py-16 px-6 max-w-[1280px] mx-auto space-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#111111]">
           {STATS.map((s) => (
-            <div key={s.id} className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-6">
-              <div className="font-heading font-bold text-3xl text-[#0B1F33]">
-                {s.value.toLocaleString()}{s.suffix}
+            <div
+              key={s.id}
+              className="border-r border-b border-[#111111] p-8 bg-[#F4F1EA]"
+            >
+              <div className="font-heading font-bold text-4xl text-[#FF5A1F]">
+                {s.value.toLocaleString()}
+                {s.suffix}
               </div>
-              <div className="font-heading font-bold text-base text-[#0B1F33] mt-1">
+              <div className="font-heading font-bold text-lg text-[#111111] mt-2">
                 {s.label}
               </div>
-              <p className="text-sm text-[#4A6572] mt-1">{s.detail}</p>
+              <p className="text-[15px] text-[#5A554F] mt-1">{s.detail}</p>
             </div>
           ))}
         </div>
 
-        <div className="space-y-4 text-base text-[#0F172A] leading-relaxed">
-          <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#0B1F33]">
-            Why Industrial Plants Choose Us
+        <div className="space-y-4 text-[17px] text-[#111111] leading-[1.65] max-w-[68ch]">
+          <div className="font-mono-label text-[#5A554F]">
+            OPERATIONAL MANDATE
+          </div>
+          <h2 className="bp-h2 text-[#111111]">
+            WHY INDUSTRIAL PLANTS CHOOSE US
           </h2>
           <p>
             In a manufacturing environment, a single downed dispatch PC, broken
@@ -75,27 +82,26 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div>
-          <h2 className="font-heading font-bold text-2xl text-[#0B1F33] mb-4">
-            Industries We Serve
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="font-mono-label text-[#5A554F] mb-3">
+            SECTORS SERVED
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border-t border-l border-[#111111]">
             {INDUSTRIES.map((ind) => (
               <div
                 key={ind}
-                className="flex items-center gap-2.5 p-3.5 rounded-lg border border-slate-200 bg-[#F8FAFC] text-sm font-medium text-[#0B1F33]"
+                className="border-r border-b border-[#111111] p-4 bg-[#F4F1EA] flex items-center gap-3 text-[15px] font-medium text-[#111111]"
               >
-                <Factory className="w-4 h-4 text-[#00C2FF] shrink-0" />
+                <Factory className="w-4 h-4 text-[#FF5A1F] shrink-0" />
                 <span>{ind}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-[#0B1F33] text-white rounded-xl p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="bg-[#111111] text-[#F4F1EA] crop-marks p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#00C2FF] mb-1">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>Free On-Site Assessment</span>
+            <div className="font-mono-label text-[#FF5A1F] mb-2">
+              FREE ON-SITE ASSESSMENT
             </div>
             <h3 className="font-heading font-bold text-2xl">
               Ready to audit your plant&apos;s IT infrastructure?
@@ -104,10 +110,9 @@ export const AboutPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/contact')}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm bg-[#00C2FF] text-[#0B1F33] hover:bg-[#33CEFF] shrink-0"
+            className="bp-btn-primary shrink-0"
           >
-            Book a Free Plant Audit
-            <ArrowRight className="w-4 h-4" />
+            BOOK A FREE PLANT AUDIT
           </button>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Quote } from 'lucide-react';
+import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import {
   DETAILED_CASE_STUDIES,
   type DetailedCaseStudy,
@@ -15,47 +15,51 @@ export const CaseStudiesIndexPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-white py-16 px-4 sm:px-6 max-w-7xl mx-auto">
-      <div className="max-w-3xl mb-12">
-        <span className="text-xs font-semibold uppercase tracking-widest text-[#4A6572]">
-          Case Studies
+    <div className="bg-[#F4F1EA] py-16 px-6 max-w-[1280px] mx-auto">
+      <div className="mb-12">
+        <span className="font-mono-label text-[#FF5A1F]">
+          REF: FIELD-DEPLOYMENTS
         </span>
-        <h1 className="font-heading font-bold text-4xl sm:text-5xl text-[#0B1F33] mt-2">
-          Proven Industrial IT Deployments
+        <h1 className="bp-h1 bp-reveal text-[#111111] mt-2">
+          PROVEN INDUSTRIAL DEPLOYMENTS
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-[#4A6572]">
+        <p className="mt-4 text-[17px] text-[#5A554F] max-w-[68ch]">
           Real outcomes across manufacturing plants in Silvassa, Dadra, Masat,
           and Amli.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {DETAILED_CASE_STUDIES.map((cs) => (
+      <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#111111]">
+        {DETAILED_CASE_STUDIES.map((cs, idx) => (
           <div
             key={cs.slug}
-            className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-[#0B1F33]/40 transition-colors"
+            className="bp-card !border-t-0 !border-l-0 border-r border-b border-[#111111] p-8 flex flex-col justify-between"
           >
             <div>
-              <span className="inline-block text-xs font-semibold px-3 py-1 rounded-md bg-[#0B1F33] text-[#00C2FF] mb-4">
-                {cs.metric}
-              </span>
-              <h2 className="font-heading font-bold text-xl text-[#0B1F33]">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-mono-label text-[#5A554F]">
+                  CASE 0{idx + 1}
+                </span>
+                <span className="font-mono-label text-[#FF5A1F]">
+                  {cs.metric}
+                </span>
+              </div>
+              <h2 className="font-heading font-bold text-xl text-[#111111]">
                 {cs.title}
               </h2>
-              <p className="mt-2 text-sm text-[#4A6572]">{cs.summary}</p>
+              <p className="mt-2 text-[15px] text-[#5A554F]">{cs.summary}</p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#0B1F33]">
+            <div className="mt-6 pt-4 border-t border-[#D8D3C7] flex items-center justify-between">
+              <span className="font-mono-label text-[#5A554F]">
                 {cs.client}
               </span>
               <button
                 type="button"
                 onClick={() => navigate(`/case-studies/${cs.slug}`)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B1F33] hover:text-[#00C2FF]"
+                className="font-mono-label text-[#111111] hover:text-[#FF5A1F]"
               >
-                Read
-                <ArrowRight className="w-3.5 h-3.5" />
+                READ &rarr;
               </button>
             </div>
           </div>
@@ -73,44 +77,48 @@ export const CaseStudyDetailPage: React.FC<{ study: DetailedCaseStudy }> = ({
   }, [study]);
 
   return (
-    <div className="bg-white py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div className="bg-[#F4F1EA] py-16 px-6 max-w-[1280px] mx-auto">
       <button
         type="button"
         onClick={() => navigate('/case-studies')}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F33] hover:text-[#00C2FF] mb-8"
+        className="inline-flex items-center gap-2 font-mono-label text-[#111111] hover:text-[#FF5A1F] mb-8"
       >
         <ArrowLeft className="w-4 h-4" />
-        Back to Case Studies
+        BACK TO CASE STUDIES
       </button>
 
-      <span className="inline-block text-xs font-semibold px-3 py-1 rounded-md bg-[#0B1F33] text-[#00C2FF] mb-4">
-        {study.metric}
-      </span>
-      <h1 className="font-heading font-bold text-3xl sm:text-5xl text-[#0B1F33]">
-        {study.title}
-      </h1>
+      <div className="crop-marks p-6 sm:p-10 border border-[#111111] bg-[#F4F1EA]">
+        <div className="font-mono-label text-[#FF5A1F] mb-3">
+          {study.metric}
+        </div>
+        <h1 className="bp-h1 bp-reveal text-[#111111]">{study.title}</h1>
 
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm">
-        <div>
-          <div className="text-xs text-[#64748B]">Client</div>
-          <div className="font-semibold text-[#0B1F33]">{study.client}</div>
-        </div>
-        <div>
-          <div className="text-xs text-[#64748B]">Industry</div>
-          <div className="font-semibold text-[#0B1F33]">{study.industry}</div>
-        </div>
-        <div>
-          <div className="text-xs text-[#64748B]">Plant Size</div>
-          <div className="font-semibold text-[#0B1F33]">{study.plantSize}</div>
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 border-t border-l border-[#111111]">
+          <div className="border-r border-b border-[#111111] p-4">
+            <div className="font-mono-label text-[#5A554F]">CLIENT</div>
+            <div className="font-heading font-bold text-[#111111] mt-1">
+              {study.client}
+            </div>
+          </div>
+          <div className="border-r border-b border-[#111111] p-4">
+            <div className="font-mono-label text-[#5A554F]">INDUSTRY</div>
+            <div className="font-heading font-bold text-[#111111] mt-1">
+              {study.industry}
+            </div>
+          </div>
+          <div className="border-r border-b border-[#111111] p-4">
+            <div className="font-mono-label text-[#5A554F]">PLANT SIZE</div>
+            <div className="font-heading font-bold text-[#111111] mt-1">
+              {study.plantSize}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="mt-10 space-y-10">
+      <div className="mt-12 space-y-12 max-w-4xl">
         <section>
-          <h2 className="font-heading font-bold text-2xl text-[#0B1F33] mb-3">
-            The Challenge
-          </h2>
-          <div className="space-y-3 text-base text-[#4A6572] leading-relaxed">
+          <h2 className="bp-h2 text-[#111111] mb-4">THE CHALLENGE</h2>
+          <div className="space-y-3 text-[17px] text-[#5A554F] leading-[1.65]">
             {study.challenge.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -118,53 +126,55 @@ export const CaseStudyDetailPage: React.FC<{ study: DetailedCaseStudy }> = ({
         </section>
 
         <section>
-          <h2 className="font-heading font-bold text-2xl text-[#0B1F33] mb-3">
-            Our Solution
-          </h2>
-          <ul className="space-y-2.5">
+          <h2 className="bp-h2 text-[#111111] mb-4">OUR SOLUTION</h2>
+          <ul className="space-y-3">
             {study.solution.map((s) => (
-              <li key={s} className="flex items-start gap-2.5 text-base text-[#0F172A]">
-                <CheckCircle2 className="w-5 h-5 text-[#00C2FF] shrink-0 mt-0.5" />
+              <li
+                key={s}
+                className="flex items-start gap-2.5 text-[16px] text-[#111111]"
+              >
+                <CheckCircle2 className="w-5 h-5 text-[#FF5A1F] shrink-0 mt-0.5" />
                 <span>{s}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-6">
-          <h2 className="font-heading font-bold text-xl text-[#0B1F33] mb-3">
-            Measurable Results
+        <section className="border border-[#111111] p-6 bg-[#F4F1EA]">
+          <h2 className="font-heading font-bold text-xl text-[#111111] mb-3">
+            MEASURABLE RESULTS
           </h2>
           <ul className="space-y-2">
             {study.results.map((r) => (
-              <li key={r} className="flex items-start gap-2 text-sm font-semibold text-[#0B1F33]">
-                <CheckCircle2 className="w-4 h-4 text-[#00D68F] shrink-0 mt-0.5" />
+              <li
+                key={r}
+                className="flex items-start gap-2 text-sm font-semibold text-[#111111]"
+              >
+                <span className="text-[#FF5A1F]">✓</span>
                 <span>{r}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        <blockquote className="bg-[#0B1F33] text-white rounded-xl p-6 sm:p-8">
-          <Quote className="w-6 h-6 text-[#00C2FF] mb-3" />
-          <p className="text-base sm:text-lg leading-relaxed">
+        <blockquote className="bg-[#111111] text-[#F4F1EA] p-8">
+          <p className="text-lg leading-relaxed">
             &ldquo;{study.quote.text}&rdquo;
           </p>
-          <footer className="mt-4 text-xs text-slate-300">
-            <strong className="text-white">{study.quote.author}</strong> —{' '}
-            {study.quote.role}
+          <footer className="mt-4 font-mono-label text-[#FF5A1F]">
+            — {study.quote.author}, {study.quote.role}
           </footer>
         </blockquote>
 
         <section>
-          <h2 className="font-heading font-bold text-lg text-[#0B1F33] mb-3">
-            Equipment &amp; Tech Stack Deployed
-          </h2>
+          <div className="font-mono-label text-[#5A554F] mb-3">
+            EQUIPMENT &amp; TECH STACK
+          </div>
           <div className="flex flex-wrap gap-2">
             {study.techStack.map((t) => (
               <span
                 key={t}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] text-xs font-semibold text-[#0B1F33]"
+                className="px-3 py-1.5 border border-[#111111] bg-[#F4F1EA] font-mono-label text-[#111111]"
               >
                 {t}
               </span>
