@@ -1,9 +1,15 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { SERVICES } from './data/content';
 
 const ServicesHub = lazy(() =>
   import('./components/ServicesHub').then((m) => ({ default: m.ServicesHub }))
+);
+const ServiceDetailPage = lazy(() =>
+  import('./components/ServiceDetailPage').then((m) => ({
+    default: m.ServiceDetailPage,
+  }))
 );
 const AmcSpotlight = lazy(() =>
   import('./components/AmcSpotlight').then((m) => ({ default: m.AmcSpotlight }))
@@ -24,22 +30,68 @@ const Footer = lazy(() =>
 
 const SectionFallback: React.FC = () => (
   <div className="py-24 flex items-center justify-center">
-    <div className="w-8 h-8 rounded-full border-2 border-cyan-400/30 border-t-cyan-400 animate-spin" />
+    <div className="w-8 h-8 rounded-full border-2 border-blue-500/30 border-t-blue-600 animate-spin" />
   </div>
 );
 
+function getServiceIdFromHash(): string | null {
+  const hash = window.location.hash;
+  if (hash.startsWith('#/service/')) {
+    return hash.replace('#/service/', '');
+  }
+  return null;
+}
+
 export function App() {
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(() =>
+    getServiceIdFromHash()
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setSelectedServiceId(getServiceIdFromHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const openServiceDetail = (serviceId: string) => {
+    window.location.hash = `#/service/${serviceId}`;
+    setSelectedServiceId(serviceId);
+  };
+
+  const closeServiceDetail = () => {
+    window.location.hash = '#services';
+    setSelectedServiceId(null);
+  };
+
+  const activeService = selectedServiceId
+    ? SERVICES.find((s) => s.id === selectedServiceId) ?? null
+    : null;
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
       <Navbar />
       <main>
-        <Hero />
-        <Suspense fallback={<SectionFallback />}>
-          <ServicesHub />
-          <AmcSpotlight />
-          <ProcessSection />
-          <StatsAndTestimonials />
-        </Suspense>
+        {activeService ? (
+          <Suspense fallback={<SectionFallback />}>
+            <ServiceDetailPage
+              service={activeService}
+              onBack={closeServiceDetail}
+              onSelectService={openServiceDetail}
+            />
+          </Suspense>
+        ) : (
+          <>
+            <Hero />
+            <Suspense fallback={<SectionFallback />}>
+              <ServicesHub onSelectService={openServiceDetail} />
+              <AmcSpotlight />
+              <ProcessSection />
+              <StatsAndTestimonials />
+            </Suspense>
+          </>
+        )}
       </main>
       <Suspense fallback={null}>
         <Footer />

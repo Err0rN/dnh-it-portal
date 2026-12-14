@@ -11,6 +11,9 @@ export interface ServiceItem {
   iconName: string;
   category: ServiceCategoryId;
   details: string;
+  deliverables: string[];
+  sla: string;
+  idealFor: string;
 }
 
 export interface ServiceCategory {
@@ -79,6 +82,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Monitor',
     category: 'hardware',
     details: 'Authorized procurement, custom industrial builds, and warranty-backed repairs for plant floors and offices.',
+    deliverables: [
+      'Authorized Dell, HP, Lenovo & custom workstation procurement',
+      'Component-level motherboard, SMPS & storage diagnostics',
+      'Pre-configured OS imaging & domain/workgroup setup',
+      'On-site warranty coordination & standby unit support',
+    ],
+    sla: 'Same-Day Diagnostics / 24-Hr Replacement',
+    idealFor: 'Manufacturing offices, QA labs, and plant control desks.',
   },
   {
     id: 'desktop-laptop',
@@ -87,6 +98,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Laptop',
     category: 'hardware',
     details: 'Standardized imaging, asset tagging, and fast turnaround servicing for Dell, HP, Lenovo, and custom rigs.',
+    deliverables: [
+      'NVMe SSD & RAM performance upgrades',
+      'Thermal paste, fan & hinge/keyboard replacements',
+      'Ruggedized shop-floor terminal deployment',
+      'Asset tagging & lifecycle health reporting',
+    ],
+    sla: '4-Hour Pickup & 24-Hr Turnaround',
+    idealFor: 'Plant engineers, dispatch teams, and corporate staff.',
   },
   {
     id: 'peripherals-accessories',
@@ -95,6 +114,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Keyboard',
     category: 'hardware',
     details: 'Reliable sourcing and replacement of production-line peripherals, KVMs, docks, and surge protection.',
+    deliverables: [
+      'Industrial barcode scanners & thermal label printers',
+      'Online/Line-interactive UPS & surge protection',
+      'KVM switches, USB-C docks & dual-monitor mounts',
+      'Bulk spares stocking for zero-wait swaps',
+    ],
+    sla: 'Same-Day Stock Dispatch Across DNH',
+    idealFor: 'Packaging lines, warehouse gates, and billing counters.',
   },
   {
     id: 'printer-toner-support',
@@ -103,6 +130,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Printer',
     category: 'hardware',
     details: 'Scheduled toner replenishment and on-site fuser/roller maintenance for high-volume dispatch desks.',
+    deliverables: [
+      'OEM & high-yield compatible toner cartridges',
+      'Fuser assembly, pickup roller & drum servicing',
+      'Network/shared printer queue troubleshooting',
+      'Monthly page-volume & consumable tracking',
+    ],
+    sla: '2-Hour On-Site Printer Support',
+    idealFor: 'Dispatch, accounts, and excise/GST documentation desks.',
   },
 
   // 2. Infrastructure & Security
@@ -113,6 +148,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Network',
     category: 'infrastructure',
     details: 'Redundant core switching, firewall hardening, and dead-zone-free coverage across warehouses and plants.',
+    deliverables: [
+      'Structured Cat6/Cat6A & fiber optic backbone cabling',
+      'VLAN segmentation for OT, CCTV, and office WiFi',
+      'Enterprise firewall, VPN & dual-WAN failover setup',
+      'Heatmap-verified industrial WiFi access points',
+    ],
+    sla: '2-Hour Critical Network Recovery',
+    idealFor: 'Multi-shed plants, warehouses, and admin blocks.',
   },
   {
     id: 'cctv-installation-maintenance',
@@ -121,6 +164,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Camera',
     category: 'infrastructure',
     details: '24/7 shop-floor and gate monitoring with weatherproof cameras, night vision, and 90-day retention.',
+    deliverables: [
+      'IP/HD weatherproof bullet & dome camera installation',
+      'NVR/DVR configuration with 30–90 day retention',
+      'Mobile & central control-room live viewing',
+      'Quarterly lens cleaning & HDD health audits',
+    ],
+    sla: '4-Hour Camera/NVR Fault Resolution',
+    idealFor: 'Plant perimeters, loading bays, and production floors.',
   },
   {
     id: 'data-backup-recovery',
@@ -129,6 +180,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'DatabaseBackup',
     category: 'infrastructure',
     details: 'Protect Tally, ERP, and CAD/CAM files with encrypted local NAS + off-site cloud snapshots.',
+    deliverables: [
+      'Automated 3-2-1 backup architecture (NAS + Cloud)',
+      'Tally Prime, ERP & SQL database scheduled snapshots',
+      'Ransomware-immutable backup vaults',
+      'Quarterly restore-drill verification',
+    ],
+    sla: '1-Hour Priority Data Recovery',
+    idealFor: 'Finance, ERP servers, and R&D/CAD departments.',
   },
 
   // 3. Software & Development
@@ -139,6 +198,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'PackageCheck',
     category: 'software',
     details: 'Clean, licensed deployments of Windows, Office 365, endpoint security, and industrial utility suites.',
+    deliverables: [
+      'Genuine Windows, Microsoft 365 & Antivirus licensing',
+      'Tally, ERP client & SCADA utility rollouts',
+      'Automated OS & security patch management',
+      'License compliance & renewal tracking',
+    ],
+    sla: '15-Min Remote Deployment Support',
+    idealFor: 'New plant setups and audit-ready IT teams.',
   },
   {
     id: 'software-development',
@@ -147,6 +214,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Code2',
     category: 'software',
     details: 'Tailored production trackers, visitor/gate-pass apps, corporate portals, and live shop-floor TV KPIs.',
+    deliverables: [
+      'Desktop & web applications (React, .NET, Node)',
+      'Android/iOS mobile apps for field & gate operations',
+      'Corporate websites & vendor portals',
+      'Industrial Smart TV live production & KPI dashboards',
+    ],
+    sla: 'Dedicated Sprint & Post-Launch AMC',
+    idealFor: 'Plants digitizing gate-pass, QC, or shop-floor KPIs.',
   },
 
   // 4. Support & Contracts
@@ -157,6 +232,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Headset',
     category: 'support',
     details: 'Instant remote screen triage paired with dedicated field engineers across Silvassa, Dadra, and Khanvel.',
+    deliverables: [
+      '15-minute remote L1/L2 ticket resolution',
+      '2-hour on-site engineer dispatch in DNH',
+      'OS, email, printer & network troubleshooting',
+      'Monthly ticket & uptime summary reports',
+    ],
+    sla: '15-Min Remote / 2-Hr On-Site',
+    idealFor: 'Plants needing fast, reliable daily IT helpdesk.',
   },
   {
     id: 'amc',
@@ -165,6 +248,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'ShieldCheck',
     category: 'support',
     details: 'Comprehensive and Non-Comprehensive plans engineered for 24x7 manufacturing environments.',
+    deliverables: [
+      'Comprehensive (parts + labor) or Non-Comprehensive plans',
+      'Quarterly preventive maintenance & internal dusting',
+      'Standby loaner hardware during repairs',
+      'Fixed annual budgeting with priority SLA',
+    ],
+    sla: '2-Hr Comprehensive / 4-Hr Non-Comp',
+    idealFor: '24/7 manufacturing units & multi-shift plants.',
   },
   {
     id: 'doorstep-service',
@@ -173,6 +264,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Truck',
     category: 'support',
     details: 'Rapid dispatch across DNH industrial estates so your team never wastes hours hauling hardware.',
+    deliverables: [
+      'Same-day engineer visit at your factory or office',
+      'On-desk diagnostics & minor component swaps',
+      'Secure pickup & drop for workshop-level repairs',
+      'Loaner unit provided for critical desks',
+    ],
+    sla: 'Same-Day Doorstep Visit in DNH',
+    idealFor: 'Busy plant managers & remote industrial estates.',
   },
   {
     id: 'institutional-office-it',
@@ -181,6 +280,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'Building2',
     category: 'support',
     details: 'End-to-end management of conference AV, biometric attendance, shared printers, and Wi-Fi.',
+    deliverables: [
+      'Biometric attendance & access control integration',
+      'Conference room AV, projectors & video conferencing',
+      'Campus-wide Wi-Fi & shared print management',
+      'Dedicated scheduled on-site IT coordinator',
+    ],
+    sla: '2-Hr On-Site Institutional SLA',
+    idealFor: 'Corporate offices, labs, schools, and admin blocks.',
   },
 ];
 

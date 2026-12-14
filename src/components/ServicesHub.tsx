@@ -129,9 +129,12 @@ const ServiceTiltCard: React.FC<TiltCardProps> = ({ service, index, onSelect }) 
   );
 };
 
-export const ServicesHub: React.FC = () => {
+export interface ServicesHubProps {
+  onSelectService: (serviceId: string) => void;
+}
+
+export const ServicesHub: React.FC<ServicesHubProps> = ({ onSelectService }) => {
   const [activeCategory, setActiveCategory] = useState<ServiceCategoryId | 'all'>('all');
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   const visibleCategories =
     activeCategory === 'all'
@@ -208,7 +211,7 @@ export const ServicesHub: React.FC = () => {
                     key={service.id}
                     service={service}
                     index={idx}
-                    onSelect={setSelectedService}
+                    onSelect={(s) => onSelectService(s.id)}
                   />
                 ))}
               </div>
@@ -216,47 +219,6 @@ export const ServicesHub: React.FC = () => {
           );
         })}
       </div>
-
-      {/* Service Detail Modal */}
-      {selectedService && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
-          onClick={() => setSelectedService(null)}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.22 }}
-            onClick={(e) => e.stopPropagation()}
-            className="glass-surface rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-blue-500/20 bg-white/95"
-          >
-            <h4 className="font-heading font-bold text-2xl text-[#0F172A]">
-              {selectedService.title}
-            </h4>
-            <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
-              {selectedService.details}
-            </p>
-            <div className="mt-6 flex items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setSelectedService(null)}
-                className="px-4 py-2 rounded-xl text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
-              >
-                Close
-              </button>
-              <a
-                href="#amc"
-                onClick={() => setSelectedService(null)}
-                className="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600"
-              >
-                Request Quote
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      )}
     </section>
   );
 };
