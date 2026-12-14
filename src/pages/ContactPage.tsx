@@ -44,37 +44,37 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-4">
           <a
-            href="tel:+919825000000"
+            href="tel:+918709242641"
             className="block p-5 border border-[#111111] bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] transition-colors"
           >
             <div className="font-mono-label text-[#FF5A1F]">DIRECT PHONE</div>
             <div className="font-heading font-bold text-lg mt-1">
-              +91 98250 00000
+              +91 87092 42641
             </div>
             <div className="font-mono-label mt-1 opacity-80">
-              2-HOUR PLANT SLA DESK
+              CHISDA PATELPADA, SILVASSA
             </div>
           </a>
 
           <a
-            href="mailto:support@silvassatech.in"
+            href="mailto:sachininfotech02@gmail.com"
             className="block p-5 border border-[#111111] bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] transition-colors"
           >
             <div className="font-mono-label text-[#FF5A1F]">EMAIL</div>
             <div className="font-heading font-bold text-lg mt-1">
-              support@silvassatech.in
+              sachininfotech02@gmail.com
             </div>
           </a>
 
           <a
-            href="https://wa.me/919825000000"
+            href="https://wa.me/916356001192"
             target="_blank"
             rel="noreferrer"
             className="block p-5 border border-[#111111] bg-[#F4F1EA] hover:bg-[#111111] hover:text-[#F4F1EA] transition-colors"
           >
             <div className="font-mono-label text-[#FF5A1F]">WHATSAPP DESK</div>
             <div className="font-heading font-bold text-lg mt-1">
-              MESSAGE ON WHATSAPP &rarr;
+              +91 63560 01192 &rarr;
             </div>
           </a>
 

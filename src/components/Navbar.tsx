@@ -26,15 +26,23 @@ export const Navbar: React.FC = () => {
       <div className="border-b border-[#D8D3C7] py-1.5 px-6 text-[11px] font-mono-label text-[#5A554F]">
         <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-6">
-            <a href="tel:+919825000000" className="hover:text-[#111111]">
-              TEL: +91 98250 00000 (2-HR SLA)
+            <a href="tel:+918709242641" className="hover:text-[#111111]">
+              TEL: +91 87092 42641
             </a>
-            <a href="mailto:support@silvassatech.in" className="hidden sm:inline hover:text-[#111111]">
-              support@silvassatech.in
+            <a
+              href="https://wa.me/916356001192"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#FF5A1F]"
+            >
+              WHATSAPP: +91 63560 01192
+            </a>
+            <a href="mailto:sachininfotech02@gmail.com" className="hidden sm:inline hover:text-[#111111]">
+              sachininfotech02@gmail.com
             </a>
           </div>
           <span className="hidden md:inline">
-            AMLI INDUSTRIAL AREA · SILVASSA · DNH 396230
+            CHISDA PATELPADA · SILVASSA · D&amp;NH &amp; DD
           </span>
         </div>
       </div>
@@ -48,7 +56,7 @@ export const Navbar: React.FC = () => {
           onClick={(e) => handleLink(e, '/')}
           className="font-heading font-bold text-[18px] uppercase tracking-tight text-[#111111]"
         >
-          SILVASSATECH
+          SACHIN INFOTECH
         </a>
 
         <div className="hidden lg:flex items-center gap-7">

@@ -12,11 +12,11 @@ export const Footer: React.FC = () => {
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
         <div>
           <div className="font-heading font-bold text-lg uppercase tracking-tight">
-            SILVASSATECH SYSTEMS
+            SACHIN INFOTECH
           </div>
           <p className="mt-3 text-sm text-[#D8D3C7] leading-relaxed">
-            Industrial IT infrastructure, networking, CCTV, custom software, and
-            2-hour SLA AMC partner in Dadra &amp; Nagar Haveli.
+            Computer &amp; Security Solutions — Repair, Setup, CCTV, Networking,
+            Software, and 2-hour SLA AMC in Silvassa, D&amp;NH &amp; DD.
           </p>
           <div className="mt-4 font-mono-label text-[#FF5A1F]">
             ISO/IEC 27001 ALIGNED · OEM PARTNER
@@ -46,17 +46,28 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="space-y-2 text-sm">
-          <div className="font-mono-label text-[#D8D3C7] mb-3">DNH DESK</div>
+          <div className="font-mono-label text-[#D8D3C7] mb-3">D&amp;NH &amp; DD DESK</div>
           <p className="text-[#D8D3C7]">
-            Silvassa–Vapi Main Road, Amli Industrial Area, Silvassa, DNH 396230
+            Chisda Patelpada, Silvassa, D&amp;NH &amp; DD.
           </p>
-          <p>TEL: +91 98250 00000</p>
-          <p>EMAIL: support@silvassatech.in</p>
+          <p>TEL: +91 87092 42641</p>
+          <p>
+            <a
+              href="https://wa.me/916356001192"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#FF5A1F] hover:underline"
+            >
+              WHATSAPP: +91 63560 01192
+            </a>
+          </p>
+          <p>EMAIL: sachininfotech02@gmail.com</p>
+          <p>WEB: www.sachininfotech.in</p>
         </div>
       </div>
 
       <div className="max-w-[1280px] mx-auto mt-10 pt-6 border-t border-[#5A554F]/40 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-label text-[#D8D3C7]">
-        <span>&copy; {new Date().getFullYear()} SILVASSATECH SYSTEMS</span>
+        <span>&copy; {new Date().getFullYear()} SACHIN INFOTECH</span>
         <div className="flex items-center gap-6">
           <a href="/privacy-policy" onClick={(e) => go(e, '/privacy-policy')} className="hover:text-[#FF5A1F]">
             PRIVACY POLICY (DPDP)

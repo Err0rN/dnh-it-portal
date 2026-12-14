@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Footer } from './components/Footer';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { DETAILED_CASE_STUDIES, DETAILED_SERVICES } from './data/pagesData';
 import { navigate, setPageMeta, usePathname } from './utils/router';
 
@@ -154,6 +155,7 @@ export function App() {
         <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
