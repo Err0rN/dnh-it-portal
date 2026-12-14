@@ -45,7 +45,7 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
     (c) => c.slug === service.caseStudySlug
   );
 
-  const ratePerDevice = amcTier === 'comprehensive' ? 4200 : 2400;
+  const ratePerDevice = amcTier === 'comprehensive' ? 4800 : 2400;
   const estimatedAnnual = deviceCount * ratePerDevice;
 
   return (
@@ -60,14 +60,14 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
               <span className="font-mono-label text-[#FF5A1F]">
-                SPEC SHEET · {service.slug.toUpperCase()}
+                {service.eyebrow}
               </span>
               <span className="font-mono-label text-[#5A554F]">
                 DNH INDUSTRIAL BELT · 2-HR SLA
               </span>
             </div>
 
-            <h1 className="bp-h1 bp-reveal text-[#111111]">{service.name}</h1>
+            <h1 className="bp-h1 bp-reveal text-[#111111]">{service.h1}</h1>
 
             <p className="mt-5 text-[18px] text-[#5A554F] max-w-[68ch] leading-[1.65]">
               {service.heroValueProp}
@@ -79,7 +79,7 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
                 onClick={() => navigate('/contact')}
                 className="bp-btn-primary"
               >
-                GET A QUOTE FOR {service.name.toUpperCase()}
+                {service.ctaText}
               </button>
               <button
                 type="button"
@@ -216,7 +216,7 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
                           }`}
                         >
                           {tier === 'comprehensive'
-                            ? 'COMPREHENSIVE (₹4,200/YR)'
+                            ? 'COMPREHENSIVE (₹4,800/YR)'
                             : 'NON-COMP (₹2,400/YR)'}
                         </button>
                       )
@@ -378,9 +378,14 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
                 transition={{ duration: 0.3, delay: idx * 0.06 }}
                 className="border-r border-b border-[#111111] p-6 bg-[#F4F1EA]"
               >
-                <span className="font-mono-label text-[#FF5A1F]">
-                  STEP {p.step}
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-label text-[#FF5A1F]">
+                    STEP {p.step}
+                  </span>
+                  <span className="font-mono-label text-[#5A554F]">
+                    {p.timeline}
+                  </span>
+                </div>
                 <h3 className="font-heading font-bold text-lg text-[#111111] mt-2">
                   {p.title}
                 </h3>
@@ -482,6 +487,24 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
           </div>
         </section>
       </div>
+
+      {/* Bottom Conversion CTA Band */}
+      <section className="bg-[#111111] text-[#F4F1EA] py-16 px-6 border-t border-[#111111]">
+        <div className="max-w-[1280px] mx-auto crop-marks p-8 sm:p-12 text-center">
+          <h2 className="bp-h2 bp-reveal text-[#F4F1EA] max-w-3xl mx-auto">
+            {service.ctaBandHeadline}
+          </h2>
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="bp-btn-primary"
+            >
+              {service.ctaText}
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
