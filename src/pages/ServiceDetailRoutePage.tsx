@@ -30,6 +30,8 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
   const [amcTier, setAmcTier] = useState<'comprehensive' | 'non-comprehensive'>(
     'comprehensive'
   );
+  const [hoursWastedPerDay, setHoursWastedPerDay] = useState(4);
+  const [staffCount, setStaffCount] = useState(3);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [proposalEmail, setProposalEmail] = useState('');
   const [proposalSent, setProposalSent] = useState(false);
@@ -47,6 +49,7 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
 
   const ratePerDevice = amcTier === 'comprehensive' ? 4800 : 2400;
   const estimatedAnnual = deviceCount * ratePerDevice;
+  const annualDoubleEntryCost = hoursWastedPerDay * staffCount * 300 * 350;
 
   return (
     <div className="bg-[#F4F1EA]">
@@ -157,6 +160,141 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
             </>
           )}
         </section>
+
+        {/* iiterate-style Software Engineering Sections (only on /services/software-development) */}
+        {service.slug === 'software-development' && (
+          <section className="space-y-16">
+            {/* 1. Does this sound familiar? */}
+            <div>
+              <div className="font-mono-label text-[#FF5A1F] mb-2">
+                DIAGNOSTIC · PAIN POINTS
+              </div>
+              <h2 className="bp-h2 text-[#111111] mb-6">
+                DOES THIS SOUND FAMILIAR?
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#111111]">
+                {[
+                  {
+                    title: 'Double entry between floor & ERP',
+                    desc: 'Supervisors write shift output on paper or Excel, then accounts re-type it into Tally or SAP.',
+                  },
+                  {
+                    title: 'Weighbridge & dispatch delays',
+                    desc: 'Manual slip entry at the gate slows down truck turnaround and causes billing mismatches.',
+                  },
+                  {
+                    title: 'Legacy tools no one dares touch',
+                    desc: 'Critical internal macros or old desktop apps run on one PC with zero documentation or backup.',
+                  },
+                ].map((pain, idx) => (
+                  <div
+                    key={pain.title}
+                    className="border-r border-b border-[#111111] p-7 bg-[#F4F1EA]"
+                  >
+                    <div className="font-mono-label text-[#5A554F] mb-3">
+                      ISSUE 0{idx + 1}
+                    </div>
+                    <h3 className="font-heading font-bold text-lg text-[#111111]">
+                      {pain.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#5A554F] leading-relaxed">
+                      {pain.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Which solutions fit these situations */}
+            <div>
+              <div className="font-mono-label text-[#5A554F] mb-2">
+                ARCHITECTURE · 6 SOLUTION PATTERNS
+              </div>
+              <h2 className="bp-h2 text-[#111111] mb-6">
+                WHICH SOLUTIONS FIT THESE SITUATIONS
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#111111]">
+                {[
+                  { title: 'Retiring legacy systems step by step', desc: 'Replace fragile Excel/Access sheets module by module without stopping shifts.' },
+                  { title: 'Web applications & plant portals', desc: 'Role-based internal portals for QC, maintenance, and vendor management.' },
+                  { title: 'Interfaces & automation', desc: 'Two-way APIs connecting weighbridges, SCADA/PLC, and Tally/SAP.' },
+                  { title: 'Data-driven websites & portals', desc: 'Fast B2B websites and dealer portals synced with live inventory.' },
+                  { title: 'Smart TV KPI dashboards', desc: 'Live shop-floor 55" TV displays showing shift targets vs. actuals.' },
+                  { title: 'Internal supervisor apps', desc: 'Mobile-first entry for gate-pass, downtime logging, and approvals.' },
+                ].map((sol, idx) => (
+                  <div
+                    key={sol.title}
+                    className="bp-card !border-t-0 !border-l-0 border-r border-b border-[#111111] p-7"
+                  >
+                    <div className="font-mono-label text-[#FF5A1F] mb-2">
+                      SOL. 0{idx + 1}
+                    </div>
+                    <h3 className="font-heading font-bold text-lg text-[#111111]">
+                      {sol.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#5A554F] leading-relaxed">
+                      {sol.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 3. What does double entry cost you each year? */}
+            <div className="border border-[#111111] p-6 sm:p-10 bg-[#F4F1EA]">
+              <div className="font-mono-label text-[#FF5A1F] mb-2">
+                ROI CALCULATOR · MANUAL ENTRY COST
+              </div>
+              <h2 className="bp-h2 text-[#111111]">
+                WHAT DOES DOUBLE ENTRY COST YOU EACH YEAR?
+              </h2>
+              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div className="space-y-5">
+                  <div>
+                    <label htmlFor="hrsWasted" className="block font-mono-label text-[#111111] mb-2">
+                      HOURS SPENT ON MANUAL RE-ENTRY / DAY: <span className="text-[#FF5A1F]">{hoursWastedPerDay} HRS</span>
+                    </label>
+                    <input
+                      id="hrsWasted"
+                      type="range"
+                      min={1}
+                      max={12}
+                      value={hoursWastedPerDay}
+                      onChange={(e) => setHoursWastedPerDay(Number(e.target.value))}
+                      className="w-full accent-[#FF5A1F]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="staffCnt" className="block font-mono-label text-[#111111] mb-2">
+                      STAFF INVOLVED: <span className="text-[#FF5A1F]">{staffCount} PEOPLE</span>
+                    </label>
+                    <input
+                      id="staffCnt"
+                      type="range"
+                      min={1}
+                      max={15}
+                      value={staffCount}
+                      onChange={(e) => setStaffCount(Number(e.target.value))}
+                      className="w-full accent-[#FF5A1F]"
+                    />
+                  </div>
+                </div>
+                <div className="bg-[#111111] text-[#F4F1EA] p-6 sm:p-8 border border-[#111111]">
+                  <div className="font-mono-label text-[#FF5A1F]">
+                    ESTIMATED ANNUAL PRODUCTIVITY LOSS
+                  </div>
+                  <div className="font-heading font-bold text-4xl sm:text-5xl mt-2">
+                    ₹{annualDoubleEntryCost.toLocaleString('en-IN')}
+                    <span className="text-sm font-normal text-[#D8D3C7] ml-2">/ YEAR</span>
+                  </div>
+                  <p className="text-xs text-[#D8D3C7] mt-3">
+                    Calculated at 300 working days/year. Automating weighbridge &amp; ERP sync pays for itself in months.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* AMC Comparison Table + Calculator + Proposal Form (only on /services/amc) */}
         {service.slug === 'amc' && (
