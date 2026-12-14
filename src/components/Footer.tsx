@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
         <div className="space-y-2 text-sm">
           <div className="font-mono-label text-[#D8D3C7] mb-3">D&amp;NH &amp; DD DESK</div>
           <p className="text-[#D8D3C7]">
-            Chisda Patelpada, Silvassa, D&amp;NH &amp; DD.
+            ND Complex, Khanvel, DNH &amp; DD.
           </p>
           <p>TEL: +91 87092 42641</p>
           <p>

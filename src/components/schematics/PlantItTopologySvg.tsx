@@ -15,6 +15,17 @@ export const PlantItTopologySvg: React.FC = () => (
     <line x1="680" y1="310" x2="790" y2="370" stroke="#111111" strokeWidth="1" />
     <line x1="600" y1="250" x2="600" y2="140" stroke="#111111" strokeWidth="1" strokeDasharray="5 4" />
 
+    {/* Animated live data packets along primary path */}
+    <circle r="4" fill="#FF5A1F">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 180 290 L 520 290" />
+    </circle>
+    <circle r="3.5" fill="#C1272D">
+      <animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite" path="M 680 270 L 790 210" />
+    </circle>
+    <circle r="3" fill="#FF5A1F">
+      <animateMotion dur="2.8s" begin="0.4s" repeatCount="indefinite" path="M 600 250 L 600 140" />
+    </circle>
+
     {/* Nodes */}
     <rect x="60" y="260" width="120" height="60" fill="#F4F1EA" stroke="#111111" strokeWidth="1" />
     <text x="120" y="294" textAnchor="middle" fill="#111111" style={LABEL_STYLE}>QUARRY SITE</text>

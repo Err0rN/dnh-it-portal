@@ -42,7 +42,7 @@ export const Navbar: React.FC = () => {
             </a>
           </div>
           <span className="hidden md:inline">
-            CHISDA PATELPADA · SILVASSA · D&amp;NH &amp; DD
+            ND COMPLEX · KHANVEL · DNH &amp; DD
           </span>
         </div>
       </div>

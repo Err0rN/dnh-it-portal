@@ -52,7 +52,7 @@ export const ContactPage: React.FC = () => {
               +91 87092 42641
             </div>
             <div className="font-mono-label mt-1 opacity-80">
-              CHISDA PATELPADA, SILVASSA
+              ND COMPLEX, KHANVEL, DNH &amp; DD
             </div>
           </a>
 
