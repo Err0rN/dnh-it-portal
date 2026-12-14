@@ -1,6 +1,7 @@
 import React from 'react';
 import { CLIENT_LOGOS } from '../data/content';
 import { navigate } from '../utils/router';
+import { PlantItTopologySvg } from './schematics/PlantItTopologySvg';
 
 export const Hero: React.FC = () => {
   return (
@@ -33,6 +34,10 @@ export const Hero: React.FC = () => {
               BOOK A FREE PLANT AUDIT
             </button>
           </div>
+        </div>
+
+        <div className="mt-10">
+          <PlantItTopologySvg />
         </div>
       </div>
 

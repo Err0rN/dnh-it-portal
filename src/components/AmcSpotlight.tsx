@@ -1,6 +1,7 @@
 import React from 'react';
 import { AMC_PLANS } from '../data/content';
 import { navigate } from '../utils/router';
+import { AmcLifecycleSvg } from './schematics/AmcLifecycleSvg';
 
 export const AmcSpotlight: React.FC = () => {
   const comp = AMC_PLANS.comprehensive;
@@ -76,6 +77,10 @@ export const AmcSpotlight: React.FC = () => {
             </table>
           </div>
         </div>
+      </div>
+
+      <div className="max-w-[1280px] mx-auto mt-10">
+        <AmcLifecycleSvg />
       </div>
     </section>
   );

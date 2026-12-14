@@ -12,6 +12,14 @@ import {
 import { type DetailedService, DETAILED_CASE_STUDIES } from '../data/pagesData';
 import { AmcSpotlight } from '../components/AmcSpotlight';
 import { navigate, setPageMeta } from '../utils/router';
+import { PlantItTopologySvg } from '../components/schematics/PlantItTopologySvg';
+import { NetworkArchitectureSvg } from '../components/schematics/NetworkArchitectureSvg';
+import { CctvCoverageMapSvg } from '../components/schematics/CctvCoverageMapSvg';
+import { AmcLifecycleSvg } from '../components/schematics/AmcLifecycleSvg';
+import { SoftwareIntegrationFlowSvg } from '../components/schematics/SoftwareIntegrationFlowSvg';
+import { SlaResponseTimelineSvg } from '../components/schematics/SlaResponseTimelineSvg';
+import { StructuredCablingLayoutSvg } from '../components/schematics/StructuredCablingLayoutSvg';
+import { SecurityLayersSvg } from '../components/schematics/SecurityLayersSvg';
 
 interface Props {
   service: DetailedService;
@@ -120,6 +128,35 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
             </div>
           </div>
         </motion.section>
+
+        {/* Service-Specific Technical Schematic(s) */}
+        <section className="space-y-8">
+          {service.slug === 'it-infrastructure' && (
+            <>
+              <PlantItTopologySvg />
+              <SecurityLayersSvg />
+            </>
+          )}
+          {service.slug === 'networking' && (
+            <>
+              <NetworkArchitectureSvg />
+              <StructuredCablingLayoutSvg />
+            </>
+          )}
+          {service.slug === 'cctv-surveillance' && <CctvCoverageMapSvg />}
+          {service.slug === 'software-development' && (
+            <>
+              <SoftwareIntegrationFlowSvg />
+              <SecurityLayersSvg />
+            </>
+          )}
+          {service.slug === 'amc' && (
+            <>
+              <SlaResponseTimelineSvg />
+              <AmcLifecycleSvg />
+            </>
+          )}
+        </section>
 
         {/* AMC Comparison Table + Calculator + Proposal Form (only on /services/amc) */}
         {service.slug === 'amc' && (
@@ -293,6 +330,35 @@ export const ServiceDetailRoutePage: React.FC<Props> = ({ service }) => {
             </ul>
           </div>
         </motion.section>
+
+        {/* Service-Specific Technical Schematic(s) */}
+        <section className="space-y-8">
+          {service.slug === 'it-infrastructure' && (
+            <>
+              <PlantItTopologySvg />
+              <SecurityLayersSvg />
+            </>
+          )}
+          {service.slug === 'networking' && (
+            <>
+              <NetworkArchitectureSvg />
+              <StructuredCablingLayoutSvg />
+            </>
+          )}
+          {service.slug === 'cctv-surveillance' && <CctvCoverageMapSvg />}
+          {service.slug === 'software-development' && (
+            <>
+              <SoftwareIntegrationFlowSvg />
+              <SecurityLayersSvg />
+            </>
+          )}
+          {service.slug === 'amc' && (
+            <>
+              <SlaResponseTimelineSvg />
+              <AmcLifecycleSvg />
+            </>
+          )}
+        </section>
 
         {/* Process */}
         <section>
