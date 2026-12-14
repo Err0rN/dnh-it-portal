@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dnh-it-portal.onrender.com/sitemap.xml
