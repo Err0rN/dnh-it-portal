@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { DETAILED_SERVICES } from '../data/pagesData';
 import { navigate } from '../utils/router';
 
@@ -21,9 +22,13 @@ export const ServicesHub: React.FC<ServicesHubProps> = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#111111]">
           {DETAILED_SERVICES.map((srv, idx) => (
-            <div
+            <motion.div
               key={srv.slug}
-              className="bp-card !border-t-0 !border-l-0 border-r border-b border-[#111111] p-8 flex flex-col justify-between"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="bp-card !border-t-0 !border-l-0 border-r border-b border-[#111111] p-7 flex flex-col justify-between"
             >
               <div>
                 <div className="font-mono-label text-[#5A554F] mb-4">
@@ -44,7 +49,7 @@ export const ServicesHub: React.FC<ServicesHubProps> = () => {
               >
                 VIEW DETAIL &rarr;
               </button>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

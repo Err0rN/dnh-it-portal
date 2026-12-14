@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { CLIENT_LOGOS } from '../data/content';
 import { navigate } from '../utils/router';
 import { PlantItTopologySvg } from './schematics/PlantItTopologySvg';
@@ -7,7 +8,12 @@ export const Hero: React.FC = () => {
   return (
     <section id="hero" className="border-b border-[#111111]">
       <div className="max-w-[1280px] mx-auto px-6 py-16 lg:py-24">
-        <div className="crop-marks p-6 sm:p-12 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="crop-marks p-6 sm:p-10 text-center"
+        >
           <div className="font-mono-label text-[#5A554F] mb-6">
             REF: DNH / EST. 2013
           </div>
@@ -25,7 +31,7 @@ export const Hero: React.FC = () => {
             Annual Maintenance Contracts backed by a guaranteed 2-hour on-site SLA.
           </p>
 
-          <div className="mt-9 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <button
               type="button"
               onClick={() => navigate('/contact')}
@@ -34,11 +40,17 @@ export const Hero: React.FC = () => {
               BOOK A FREE PLANT AUDIT
             </button>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="mt-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.12 }}
+          className="mt-10"
+        >
           <PlantItTopologySvg />
-        </div>
+        </motion.div>
       </div>
 
       {/* Static 1px-bordered ticker strip */}
