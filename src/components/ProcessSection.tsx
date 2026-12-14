@@ -1,78 +1,46 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { PROCESS_STEPS } from '../data/content';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export const ProcessSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.process-card', {
-        opacity: 0,
-        y: 32,
-        duration: 0.65,
-        stagger: 0.16,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 76%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      id="process"
-      ref={sectionRef}
-      className="relative py-24 px-4 sm:px-6 max-w-7xl mx-auto"
-    >
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+    <section id="process" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div className="max-w-3xl mb-12">
+        <span className="text-xs font-semibold uppercase tracking-widest text-[#4A6572]">
           How We Work
         </span>
-        <h2 className="section-title font-heading font-extrabold text-[#0F172A] mt-3">
-          From Plant Audit to{' '}
-          <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-            Zero-Downtime Operations
-          </span>
+        <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0B1F33] mt-2">
+          From Plant Audit to Ongoing Support
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {PROCESS_STEPS.map((item) => (
-          <div
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {PROCESS_STEPS.map((item, idx) => (
+          <motion.div
             key={item.step}
-            className="process-card glass-surface rounded-2xl p-6 flex flex-col justify-between"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: idx * 0.08 }}
+            className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between mb-5">
-                <span className="font-heading font-extrabold text-3xl bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <div className="flex items-center justify-between mb-4">
+                <span className="w-10 h-10 rounded-lg bg-[#0B1F33] text-[#00C2FF] font-heading font-bold text-base flex items-center justify-center">
                   {item.step}
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                <span className="text-xs font-semibold text-[#4A6572] bg-[#F8FAFC] px-2.5 py-1 rounded-md border border-slate-200">
                   {item.metric}
                 </span>
               </div>
-
-              <h3 className="font-heading font-bold text-xl text-[#0F172A] mb-2">
+              <h3 className="font-heading font-bold text-lg text-[#0B1F33]">
                 {item.title}
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed">
+              <p className="mt-2 text-sm text-[#4A6572] leading-relaxed">
                 {item.description}
               </p>
             </div>
-
-            <div className="mt-6 h-1 w-full rounded-full bg-slate-200 overflow-hidden">
-              <div className="h-full w-2/3 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full" />
-            </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

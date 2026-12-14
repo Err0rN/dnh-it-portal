@@ -1,141 +1,104 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, X, Clock, Sparkles, ArrowRight } from 'lucide-react';
+import React from 'react';
+import { Check, X, ArrowRight } from 'lucide-react';
 import { AMC_PLANS } from '../data/content';
 
 export const AmcSpotlight: React.FC = () => {
-  const [planType, setPlanType] = useState<'comprehensive' | 'non-comprehensive'>(
-    'comprehensive'
-  );
-
-  const activePlan = AMC_PLANS[planType];
+  const comp = AMC_PLANS.comprehensive;
+  const nonComp = AMC_PLANS['non-comprehensive'];
 
   return (
-    <section id="amc" className="relative py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">
-          AMC Spotlight
-        </span>
-        <h2 className="section-title font-heading font-extrabold text-[#0F172A] mt-3">
-          Predictable Uptime with{' '}
-          <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-            Annual Maintenance Contracts
-          </span>
-        </h2>
-        <p className="mt-4 text-sm sm:text-base text-[#475569]">
-          Choose the coverage model that fits your plant’s operational cadence and
-          capex strategy.
-        </p>
-      </div>
+    <section id="amc" className="bg-[#F8FAFC] border-y border-slate-200 py-20 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#4A6572]">
+              AMC Spotlight
+            </span>
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0B1F33] mt-2">
+              Annual Maintenance Contracts Built for Plant Uptime
+            </h2>
+            <p className="mt-3 text-base text-[#4A6572]">
+              Compare our Comprehensive and Non-Comprehensive AMC models to match
+              your plant&apos;s shift schedule and capex policy.
+            </p>
+          </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-sm bg-[#00C2FF] text-[#0B1F33] hover:bg-[#33CEFF] transition-colors shrink-0"
+          >
+            Get AMC Quote
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
 
-      {/* Toggle Slider */}
-      <div className="flex justify-center mb-10">
-        <div className="glass-surface p-1.5 rounded-2xl inline-flex items-center gap-1">
-          {(['comprehensive', 'non-comprehensive'] as const).map((key) => {
-            const isActive = planType === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setPlanType(key)}
-                className={`relative px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-200 ${
-                  isActive ? 'text-white' : 'text-[#475569] hover:text-[#0F172A]'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="amcTogglePill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600"
-                  />
-                )}
-                <span className="relative z-10">
-                  {key === 'comprehensive'
-                    ? 'Comprehensive AMC'
-                    : 'Non-Comprehensive AMC'}
-                </span>
-              </button>
-            );
-          })}
+        {/* Comparison Table */}
+        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[#0B1F33] text-white">
+                  <th className="py-4 px-6 font-heading font-bold text-sm sm:text-base">
+                    Coverage &amp; SLA Feature
+                  </th>
+                  <th className="py-4 px-6 font-heading font-bold text-sm sm:text-base">
+                    Comprehensive AMC
+                    <span className="block text-xs font-normal text-[#00C2FF] mt-0.5">
+                      {comp.slaResponse}
+                    </span>
+                  </th>
+                  <th className="py-4 px-6 font-heading font-bold text-sm sm:text-base">
+                    Non-Comprehensive AMC
+                    <span className="block text-xs font-normal text-slate-300 mt-0.5">
+                      {nonComp.slaResponse}
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-sm">
+                {comp.features.map((feat, i) => {
+                  const nonCompFeat = nonComp.features[i];
+                  return (
+                    <tr key={feat.label} className="hover:bg-slate-50/70">
+                      <td className="py-4 px-6 font-medium text-[#0B1F33]">
+                        {feat.label}
+                      </td>
+                      <td className="py-4 px-6">
+                        {feat.included ? (
+                          <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                            <Check className="w-4 h-4" /> Included
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 text-[#4A6572]">
+                            <X className="w-4 h-4" /> Excluded
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-4 px-6">
+                        {nonCompFeat?.included ? (
+                          <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                            <Check className="w-4 h-4" /> Included
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 text-[#4A6572]">
+                            <X className="w-4 h-4" /> Billed on Actuals
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+                <tr className="bg-[#F8FAFC]">
+                  <td className="py-4 px-6 font-semibold text-[#0B1F33]">
+                    Best For
+                  </td>
+                  <td className="py-4 px-6 text-[#4A6572]">{comp.bestFor}</td>
+                  <td className="py-4 px-6 text-[#4A6572]">{nonComp.bestFor}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
-
-      {/* Plan Card */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activePlan.id}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.28 }}
-          className="glass-surface rounded-3xl p-6 sm:p-10"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-blue-700">
-                <Clock className="w-3.5 h-3.5" />
-                <span>SLA: {activePlan.slaResponse}</span>
-              </div>
-
-              <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0F172A]">
-                {activePlan.name}
-              </h3>
-
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                {activePlan.tagline}
-              </p>
-
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Best For</span>
-                </div>
-                <p className="text-sm text-[#0F172A] leading-relaxed">
-                  {activePlan.bestFor}
-                </p>
-              </div>
-
-              <a
-                href="#footer-contact"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-105 transition-all duration-200 shadow-[0_8px_24px_rgba(37,99,235,0.28)]"
-              >
-                Request AMC Quote
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {activePlan.features.map((feat) => (
-                <div
-                  key={feat.label}
-                  className={`p-4 rounded-2xl border flex items-start gap-3 ${
-                    feat.included
-                      ? 'bg-white/80 border-slate-200'
-                      : 'bg-slate-50/60 border-slate-200/60 opacity-60'
-                  }`}
-                >
-                  <span
-                    className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
-                      feat.included
-                        ? 'bg-blue-100 text-blue-600'
-                        : 'bg-slate-200 text-slate-500'
-                    }`}
-                  >
-                    {feat.included ? (
-                      <Check className="w-3.5 h-3.5" />
-                    ) : (
-                      <X className="w-3.5 h-3.5" />
-                    )}
-                  </span>
-                  <span className="text-sm text-[#0F172A] leading-snug">
-                    {feat.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </AnimatePresence>
     </section>
   );
 };

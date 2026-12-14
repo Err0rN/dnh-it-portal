@@ -1,104 +1,116 @@
 import React, { useState } from 'react';
-import { Menu, X, Cpu, ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Cpu, Phone, Mail, ArrowRight } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'AMC Plans', href: '#amc' },
   { label: 'Process', href: '#process' },
-  { label: 'Clients', href: '#testimonials' },
+  { label: 'Case Studies', href: '#case-studies' },
+  { label: 'Team', href: '#team' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
+    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
+      {/* Top Contact Bar */}
+      <div className="bg-[#0B1F33] text-white text-xs py-2 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-4">
+            <a
+              href="tel:+919825000000"
+              className="inline-flex items-center gap-1.5 hover:text-[#00C2FF] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#00C2FF]" />
+              <span>+91 98250 00000 (2-Hr Plant SLA)</span>
+            </a>
+            <a
+              href="mailto:support@silvassatech.in"
+              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#00C2FF] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#00C2FF]" />
+              <span>support@silvassatech.in</span>
+            </a>
+          </div>
+          <span className="text-slate-300 hidden md:inline">
+            Amli Industrial Area, Silvassa, Dadra &amp; Nagar Haveli
+          </span>
+        </div>
+      </div>
+
+      {/* Main Navigation */}
       <nav
         aria-label="Primary"
-        className="max-w-7xl mx-auto glass-surface rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between pointer-events-auto"
+        className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
       >
-        <a href="#hero" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 p-[1px]">
-            <div className="w-full h-full rounded-[11px] bg-white flex items-center justify-center">
-              <Cpu className="w-5 h-5 text-blue-600 transition-transform duration-300 group-hover:scale-110" />
-            </div>
+        <a href="#hero" className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-lg bg-[#0B1F33] flex items-center justify-center">
+            <Cpu className="w-5 h-5 text-[#00C2FF]" />
           </div>
           <div>
-            <span className="font-heading font-extrabold text-base sm:text-lg tracking-tight text-[#0F172A]">
-              SilvassaTech
-            </span>
-            <span className="hidden sm:inline-block ml-2 text-[11px] uppercase tracking-widest text-blue-600 font-semibold">
-              DNH • Industrial IT
+            <span className="font-heading font-bold text-lg text-[#0B1F33] tracking-tight">
+              SilvassaTech Systems
             </span>
           </div>
         </a>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors duration-200"
+              className="text-sm font-medium text-[#4A6572] hover:text-[#0B1F33] transition-colors"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center">
           <a
-            href="#amc"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 transition-all duration-200 shadow-[0_6px_20px_rgba(37,99,235,0.28)]"
+            href="#contact"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#00C2FF] text-[#0B1F33] hover:bg-[#33CEFF] transition-colors"
           >
-            Request Quote
-            <ArrowUpRight className="w-4 h-4" />
+            Book Free Audit
+            <ArrowRight className="w-4 h-4" />
           </a>
         </div>
 
-        {/* Mobile menu button */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
-          className="md:hidden p-2 rounded-lg text-[#0F172A] hover:bg-slate-900/5 transition-colors"
+          className="lg:hidden p-2 rounded-lg text-[#0B1F33] hover:bg-slate-100"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
 
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="md:hidden max-w-7xl mx-auto mt-2 glass-surface rounded-2xl p-4 pointer-events-auto flex flex-col gap-3"
-          >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-900/5 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 flex flex-col gap-2">
+          {NAV_LINKS.map((link) => (
             <a
-              href="#amc"
+              key={link.href}
+              href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600"
+              className="px-3 py-2 rounded-lg text-sm font-medium text-[#4A6572] hover:text-[#0B1F33] hover:bg-slate-50"
             >
-              Request AMC Quote
-              <ArrowUpRight className="w-4 h-4" />
+              {link.label}
             </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          ))}
+          <a
+            href="#contact"
+            onClick={() => setMobileOpen(false)}
+            className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#00C2FF] text-[#0B1F33]"
+          >
+            Book Free Audit
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      )}
     </header>
   );
 };

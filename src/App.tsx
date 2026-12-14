@@ -19,9 +19,19 @@ const ProcessSection = lazy(() =>
     default: m.ProcessSection,
   }))
 );
+const CaseStudiesAndTeam = lazy(() =>
+  import('./components/CaseStudiesAndTeam').then((m) => ({
+    default: m.CaseStudiesAndTeam,
+  }))
+);
 const StatsAndTestimonials = lazy(() =>
   import('./components/StatsAndTestimonials').then((m) => ({
     default: m.StatsAndTestimonials,
+  }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({
+    default: m.ContactSection,
   }))
 );
 const Footer = lazy(() =>
@@ -29,8 +39,8 @@ const Footer = lazy(() =>
 );
 
 const SectionFallback: React.FC = () => (
-  <div className="py-24 flex items-center justify-center">
-    <div className="w-8 h-8 rounded-full border-2 border-blue-500/30 border-t-blue-600 animate-spin" />
+  <div className="py-20 flex items-center justify-center">
+    <div className="w-8 h-8 rounded-full border-2 border-[#0B1F33]/20 border-t-[#00C2FF] animate-spin" />
   </div>
 );
 
@@ -70,7 +80,7 @@ export function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen bg-white text-[#0B1F33]">
       <Navbar />
       <main>
         {activeService ? (
@@ -88,7 +98,9 @@ export function App() {
               <ServicesHub onSelectService={openServiceDetail} />
               <AmcSpotlight />
               <ProcessSection />
+              <CaseStudiesAndTeam />
               <StatsAndTestimonials />
+              <ContactSection />
             </Suspense>
           </>
         )}

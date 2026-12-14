@@ -1,148 +1,46 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Quote, ChevronLeft, ChevronRight } from 'lucide-react';
-import { STATS, TESTIMONIALS } from '../data/content';
-
-interface CounterProps {
-  value: number;
-  suffix: string;
-}
-
-const AnimatedCounter: React.FC<CounterProps> = ({ value, suffix }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let rafId = 0;
-    const duration = 1100;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(eased * value));
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [inView, value]);
-
-  return (
-    <span ref={ref}>
-      {display.toLocaleString()}
-      {suffix}
-    </span>
-  );
-};
+import React from 'react';
+import { Quote } from 'lucide-react';
+import { TESTIMONIALS } from '../data/content';
 
 export const StatsAndTestimonials: React.FC = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const maxIndex = TESTIMONIALS.length - 1;
-
-  const prev = () => setActiveIndex((i) => Math.max(0, i - 1));
-  const next = () => setActiveIndex((i) => Math.min(maxIndex, i + 1));
-
   return (
     <section
       id="testimonials"
-      className="relative py-24 px-4 sm:px-6 max-w-7xl mx-auto"
+      className="bg-[#F8FAFC] border-y border-slate-200 py-20 px-4 sm:px-6"
     >
-      {/* Stats Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-20">
-        {STATS.map((stat, idx) => (
-          <motion.div
-            key={stat.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.45, delay: idx * 0.08 }}
-            className="glass-surface rounded-2xl p-7 text-center md:text-left"
-          >
-            <div className="font-heading font-extrabold text-4xl sm:text-5xl bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 bg-clip-text text-transparent">
-              <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-            </div>
-            <div className="mt-2 font-heading font-bold text-lg text-[#0F172A]">
-              {stat.label}
-            </div>
-            <p className="mt-1 text-sm text-[#475569]">{stat.detail}</p>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Testimonials Header + Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">
-            Client Trust
+      <div className="max-w-7xl mx-auto">
+        <div className="max-w-3xl mb-12">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#4A6572]">
+            Client Testimonials
           </span>
-          <h2 className="section-title font-heading font-extrabold text-[#0F172A] mt-2">
-            Trusted by DNH Industrial Leaders
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#0B1F33] mt-2">
+            Trusted by Plant Heads &amp; Operations Managers
           </h2>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={prev}
-            disabled={activeIndex === 0}
-            aria-label="Previous testimonial"
-            className="p-2.5 rounded-xl glass-surface text-[#0F172A] disabled:opacity-35 hover:border-blue-500/40 transition-colors"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            disabled={activeIndex === maxIndex}
-            aria-label="Next testimonial"
-            className="p-2.5 rounded-xl glass-surface text-[#0F172A] disabled:opacity-35 hover:border-blue-500/40 transition-colors"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Drag-enabled Framer Motion Carousel */}
-      <div className="overflow-hidden">
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: -maxIndex * 340, right: 0 }}
-          dragElastic={0.12}
-          animate={{ x: -activeIndex * 360 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-          className="flex gap-5 cursor-grab active:cursor-grabbing"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {TESTIMONIALS.map((item) => (
             <div
               key={item.id}
-              className="min-w-[300px] sm:min-w-[360px] max-w-[380px] glass-surface rounded-2xl p-6 flex flex-col justify-between shrink-0"
+              className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div>
-                <Quote className="w-7 h-7 text-blue-500/60 mb-4" />
-                <p className="text-sm sm:text-base text-[#0F172A]/90 leading-relaxed">
+                <Quote className="w-6 h-6 text-[#00C2FF] mb-4" />
+                <p className="text-base text-[#0B1F33] leading-relaxed">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
-
               <div className="mt-6 pt-4 border-t border-slate-200">
-                <div className="font-heading font-bold text-sm text-[#0F172A]">
+                <div className="font-heading font-bold text-sm text-[#0B1F33]">
                   {item.author}
                 </div>
-                <div className="text-xs text-[#475569]">
-                  {item.role}, {item.company}
-                </div>
-                <div className="text-[11px] text-blue-600 font-medium mt-0.5">
-                  {item.location}
+                <div className="text-xs text-[#4A6572]">
+                  {item.role}, {item.company} • {item.location}
                 </div>
               </div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

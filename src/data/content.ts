@@ -59,6 +59,97 @@ export interface TestimonialItem {
   location: string;
 }
 
+export interface CaseStudyItem {
+  id: string;
+  metric: string;
+  title: string;
+  client: string;
+  summary: string;
+}
+
+export interface EngineerProfile {
+  id: string;
+  name: string;
+  role: string;
+  credentials: string;
+  experience: string;
+  initials: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  name: string;
+  detail: string;
+}
+
+export const CLIENT_LOGOS: string[] = [
+  'Apex Polyfilms',
+  'Kaveri Precision',
+  'Daman & Silvassa Engg.',
+  'Vapi-Silvassa Logistics',
+];
+
+export const CASE_STUDIES: CaseStudyItem[] = [
+  {
+    id: 'cs-1',
+    metric: '64 Cameras • 48 Hours',
+    title: 'Weekend CCTV & Fiber Grid Overhaul with Zero Production Pause',
+    client: 'Daman & Silvassa Engineering, Dadra',
+    summary:
+      'Replaced legacy coax feeds with 64 IP weatherproof cameras, dual NVR redundancy, and fiber backbone over a single weekend.',
+  },
+  {
+    id: 'cs-2',
+    metric: '99.6% Uptime • 2-Hr SLA',
+    title: 'Comprehensive AMC for 45+ Shop-Floor & Dispatch Terminals',
+    client: 'Apex Polyfilms Pvt. Ltd., Masat',
+    summary:
+      'Standardized workstation imaging, automated Tally/ERP backups, and deployed standby loaner units to eliminate shift delays.',
+  },
+  {
+    id: 'cs-3',
+    metric: '100% Wi-Fi Coverage',
+    title: 'Dead-Zone-Free Warehouse Wi-Fi & Live TV KPI Dashboards',
+    client: 'Kaveri Precision Components, Amli',
+    summary:
+      'Engineered high-density industrial access points across 3 bays and built custom shop-floor TV production trackers.',
+  },
+];
+
+export const TEAM_ENGINEERS: EngineerProfile[] = [
+  {
+    id: 'eng-1',
+    name: 'Rohan Desai',
+    role: 'Lead Network & Infrastructure Architect',
+    credentials: 'CCNA, MikroTik MTCNA, Fiber & VLAN Specialist',
+    experience: '11 Years Experience',
+    initials: 'RD',
+  },
+  {
+    id: 'eng-2',
+    name: 'Amit Chauhan',
+    role: 'Senior Hardware & AMC Operations Lead',
+    credentials: 'CompTIA A+, Dell & HP Certified Technician',
+    experience: '9 Years Experience',
+    initials: 'AC',
+  },
+  {
+    id: 'eng-3',
+    name: 'Priya Nair',
+    role: 'Industrial Software & ERP Systems Lead',
+    credentials: 'Full-Stack & Tally/SQL Integration Specialist',
+    experience: '8 Years Experience',
+    initials: 'PN',
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  { id: 'iso', name: 'ISO/IEC 27001 Aligned', detail: 'Information Security & Backup Standards' },
+  { id: 'dell', name: 'Dell & HP Partner', detail: 'Authorized Enterprise Hardware & Spares' },
+  { id: 'hikvision', name: 'Hikvision Certified', detail: 'Industrial IP Surveillance & NVR' },
+  { id: 'mikrotik', name: 'Cisco & MikroTik', detail: 'Core Switching, VLAN & Firewall' },
+];
+
 export const TRUST_BADGES: string[] = [
   'DNH Industrial Belt Specialist',
   '2-Hour On-Site SLA',

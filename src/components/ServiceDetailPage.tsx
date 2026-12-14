@@ -44,22 +44,22 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-surface text-sm font-semibold text-[#0F172A] hover:border-blue-500/40 transition-colors mb-8"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#0B1F33] hover:border-[#0B1F33] transition-colors mb-8"
         >
-          <ArrowLeft className="w-4 h-4 text-blue-600" />
+          <ArrowLeft className="w-4 h-4 text-[#00C2FF]" />
           Back to All Services
         </button>
 
-        <div className="glass-surface rounded-3xl p-6 sm:p-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-blue-700 mb-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0B1F33] text-[#00C2FF] text-xs font-semibold mb-4">
             <span>{category?.label ?? 'IT Service'}</span>
           </div>
 
-          <h1 className="hero-title font-heading font-extrabold text-[#0F172A]">
+          <h1 className="font-heading font-bold text-3xl sm:text-5xl text-[#0B1F33]">
             {service.title}
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-[#475569] max-w-3xl leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#4A6572] max-w-3xl leading-relaxed">
             {service.description}
           </p>
 
@@ -123,8 +123,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               </p>
             </div>
             <a
-              href="#footer-contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-105 transition-all shadow-[0_8px_24px_rgba(37,99,235,0.28)]"
+              href="#contact"
+              onClick={onBack}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-sm bg-[#00C2FF] text-[#0B1F33] hover:bg-[#33CEFF] transition-colors"
             >
               Request Service Quote
               <ArrowUpRight className="w-4 h-4" />
